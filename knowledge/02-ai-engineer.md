@@ -1,6 +1,6 @@
 # AI Engineer (LLM applications)
 
-Checklist and free resources: [KNOWLEDGE-MAP.md](../KNOWLEDGE-MAP.md) · Back to [README](../README.md)
+[← Knowledge checklist](README.md) · [Repo home](../README.md)
 
 For each topic: the questions interviewers ask, and space for your own notes. Write answers **in your own words**, short enough to say out loud in 1–2 minutes.
 
