@@ -1,0 +1,221 @@
+# Python for LeetCode — Cheat Sheet
+
+Keep it open while practising. [PDF version](../assets/Python-LeetCode-Cheatsheet.pdf)
+
+## Imports (put at the top)
+
+```python
+from collections import Counter, defaultdict, deque, OrderedDict
+import heapq, bisect, math
+from functools import lru_cache   # or @cache
+from itertools import accumulate, combinations, permutations, product
+```
+
+## String (immutable!)
+
+```python
+len(s); s[i]; s[-1]; s[a:b]; s[::-1]   # reverse
+s.split()         # split on whitespace → list
+s.split(",")      # split on separator
+"".join(lst)      # list of str → str
+"-".join(["a","b"])   # 'a-b'
+s.strip() / lstrip() / rstrip()
+s.lower(); s.upper()
+s.isdigit(); s.isalpha(); s.isalnum(); s.isspace()
+s.find(t)     # index or -1 (s.index raises)
+s.count(t); s.replace(a, b); s.startswith(t)
+ord("a") → 97 ; chr(98) → 'b'
+ord(c) - ord("a")   # letter → 0..25
+"".join(sorted(s))  # sorted letters → anagram key
+f"{x}:{y:.2f}"      # format
+```
+
+```python
+# building a string in a loop: use a list, join once
+parts = []; parts.append(c); res = "".join(parts)
+```
+
+## List
+
+```python
+a = [0] * n                    # 1D
+g = [[0] * C for _ in range(R)]  # 2D (NOT [[0]*C]*R !)
+a.append(x); a.pop(); a.pop(i)  # pop() O(1), pop(0) O(n)
+a.insert(i, x); a.extend(b); a.remove(x)
+a.index(x); a.count(x); x in a  # O(n)
+a.reverse(); a[::-1]
+a.sort()                        # in place, returns None
+b = sorted(a)                   # new list, any iterable
+a.sort(key=lambda x: (x[0], -x[1]))  # multi-key
+sorted(a, reverse=True)
+min(a); max(a); sum(a)
+max(a, key=len)                 # by criterion
+a[-1]            # last = stack top
+copy = a[:]      # shallow copy
+[x*2 for x in a if x > 0]       # comprehension
+```
+
+## Loops & helpers
+
+```python
+for i, x in enumerate(a): ...       # index + value
+for x, y in zip(a, b): ...          # pair up
+for i in range(n - 1, -1, -1): ...  # backwards
+for r, c in ((0,1),(1,0),(0,-1),(-1,0)): # 4 dirs
+any(x > 0 for x in a); all(...)
+list(accumulate(a))   # prefix sums
+divmod(7, 2) → (3, 1)
+```
+
+## Dict (hash map) — O(1) avg
+
+```python
+d = {}; d[k] = v; del d[k]
+k in d                 # membership O(1)
+d.get(k, 0)            # default if missing
+d[k] = d.get(k, 0) + 1 # counting
+d.setdefault(k, []).append(v)
+d.pop(k, None)         # remove safely
+for k, v in d.items(): ...
+d.keys(); d.values()
+sorted(d, key=d.get)   # keys by value
+{x: i for i, x in enumerate(a)}  # comprehension
+```
+
+Keys must be **hashable**: str, int, tuple ✔ · list, set, dict ✘ → use `tuple(lst)`.
+
+## defaultdict / Counter
+
+```python
+g = defaultdict(list); g[u].append(v)  # graph adj
+cnt = defaultdict(int); cnt[x] += 1
+c = Counter("aab")       # {'a':2,'b':1}
+c["z"]                   # 0, no KeyError
+c.most_common(k)         # [(elem, count)...] top k
+Counter(s) == Counter(t) # anagram check
+c1 - c2 ; c1 + c2        # drops counts ≤ 0
+```
+
+## Set — O(1) avg
+
+```python
+s = set(); s.add(x); s.remove(x)  # remove raises
+s.discard(x)          # no error
+x in s
+a | b; a & b; a - b   # union, inter, diff
+seen = set()          # visited in BFS/DFS
+len(set(a)) == len(a) # all unique?
+```
+
+## Stack / Queue (deque)
+
+```python
+stack = []; stack.append(x); stack.pop(); stack[-1]
+if stack: ...         # check empty before pop!
+q = deque([start])
+q.append(x); q.popleft()   # queue, both O(1)
+q.appendleft(x); q.pop()
+while q:
+    for _ in range(len(q)):   # level by level
+        node = q.popleft()
+```
+
+## heapq — MIN-heap only
+
+```python
+h = []; heapq.heappush(h, x); heapq.heappop(h)
+h[0]                  # peek smallest
+heapq.heapify(a)      # O(n), in place
+heapq.heappush(h, -x) # MAX-heap: negate
+heapq.heappush(h, (dist, i))   # tuples: by 1st field
+heapq.nlargest(k, a); heapq.nsmallest(k, a, key=f)
+# top-k largest → min-heap of size k:
+heapq.heappush(h, x)
+if len(h) > k: heapq.heappop(h)
+```
+
+## Binary search
+
+```python
+bisect.bisect_left(a, x)   # first idx with a[i] ≥ x
+bisect.bisect_right(a, x)  # first idx with a[i] > x
+bisect.insort(a, x)        # insert keeping sorted
+l, r = 0, len(a) - 1
+while l <= r:
+    m = (l + r) // 2
+    if a[m] == t: return m
+    if a[m] < t: l = m + 1
+    else: r = m - 1
+```
+
+## Linked list / tree templates
+
+```python
+dummy = tail = ListNode()       # build result
+slow = fast = head
+while fast and fast.next: slow, fast = slow.next, fast.next.next
+
+def dfs(node):
+    if not node: return 0
+    return 1 + max(dfs(node.left), dfs(node.right))
+```
+
+## Numbers & misc
+
+```python
+float("inf"); float("-inf")   # init min / max
+7 // 2 → 3 ; -7 // 2 → -4 (floors!) ; int(-7/2) → -3
+7 % 3; abs(x); x ** 2; pow(a, b, mod)
+math.sqrt(x); math.gcd(a, b); math.ceil(x)
+@lru_cache(None)   # memoize recursion (DP)
+def f(i, j): ...
+import sys; sys.setrecursionlimit(10**6)
+```
+
+## Complexity of common ops
+
+| Operation | Cost |
+|---|---|
+| list append / pop() / a[i] | O(1) |
+| list pop(0) / insert(0) / x in list | O(n) |
+| dict / set get, add, in, del | O(1) avg |
+| deque append / popleft | O(1) |
+| heappush / heappop | O(log n) |
+| heapify | O(n) |
+| sort / sorted | O(n log n) |
+| slicing a[i:j] / s + t | O(k) copy |
+| bisect | O(log n) |
+
+## Common traps
+
+```python
+[[0]*C]*R        # ✘ rows share the same list
+a = a.sort()     # ✘ a becomes None
+d[k] += 1        # ✘ KeyError → use get / defaultdict
+s[0] = "x"       # ✘ strings immutable
+stack.pop()      # ✘ on empty → IndexError
+def f(a=[]):     # ✘ mutable default shared
+is vs ==         # is = same object (nodes), == = equal value
+```
+
+## Learned while practising
+
+```python
+not stack              # True if empty (same as len(stack) == 0; no isEmpty() in Python)
+if not stack or stack.pop() != x:   # `or` stops early → pop() never runs on an empty stack
+tail.next = a or b     # `or` returns the first non-empty value, not just True/False
+count[x] = count.get(x, 0) + 1     # count safely (NOT count[x] = +1)
+seen = set(); x in seen            # O(1) "have I seen it?" (a list would be O(n))
+[[] for _ in range(n)]             # n independent lists (NOT [[]] * n)
+sorted(d, key=d.get, reverse=True) # dict keys sorted by value, biggest first
+```
+
+---
+
+## ✍️ My additions
+
+> Add anything you had to look up while solving problems. Format: `code  # what it does — problem where I needed it`
+
+```python
+
+```
