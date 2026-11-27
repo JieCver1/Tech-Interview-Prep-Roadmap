@@ -14,7 +14,8 @@ from itertools import accumulate, combinations, permutations, product
 ## String (immutable!)
 
 ```python
-len(s); s[i]; s[-1]; s[a:b]; s[::-1]   # reverse
+len(s); s[i]; s[-1]; s[a:b]; 
+s[::-1] # reverse
 s.split()         # split on whitespace → list
 s.split(",")      # split on separator
 "".join(lst)      # list of str → str
@@ -38,6 +39,9 @@ parts = []; parts.append(c); res = "".join(parts)
 ## List
 
 ```python
+
+a = [] # initialize the list or just []
+
 a = [0] * n                    # 1D
 g = [[0] * C for _ in range(R)]  # 2D (NOT [[0]*C]*R !)
 a.append(x); a.pop(); a.pop(i)  # pop() O(1), pop(0) O(n)
@@ -55,9 +59,12 @@ copy = a[:]      # shallow copy
 [x*2 for x in a if x > 0]       # comprehension
 ```
 
-## Loops & helpers
+## Loops & helpers, a is a iterable (like a list, tuple, or string)
 
 ```python
+
+enumerate(a) # adds an automatic counter (index) to an  iterable, so you get both the index and the item at the same time during a loop
+
 for i, x in enumerate(a): ...       # index + value
 for x, y in zip(a, b): ...          # pair up
 for i in range(n - 1, -1, -1): ...  # backwards
@@ -65,6 +72,9 @@ for r, c in ((0,1),(1,0),(0,-1),(-1,0)): # 4 dirs
 any(x > 0 for x in a); all(...)
 list(accumulate(a))   # prefix sums
 divmod(7, 2) → (3, 1)
+
+tuple(a) # make a iterable structure in key
+list(a) # make a in format of list
 ```
 
 ## Dict (hash map) — O(1) avg
