@@ -2,11 +2,11 @@
 
 Python coding practice and technical interview knowledge for **ML engineer, AI engineer and software engineer** roles.
 
-| | |
-|---|---|
-| 🧩 **[Coding](coding/README.md)** | LeetCode problems grouped into 12 patterns. Each pattern has a template, a picture to remember it and common mistakes; each problem has an explanation, a Python solution and tests. |
-| 🧠 **[Knowledge](knowledge/README.md)** | What to know per role, as a checklist with free resources, plus study pages with likely interview questions. |
-| 📘 **[Guides](guides/)** | [Python cheat sheet](guides/python-cheatsheet.md) · [HackerRank guide](guides/hackerrank-guide.md) · [Common mistakes](guides/common-mistakes.md) |
+- 🧩 **[Coding](coding/README.md)**: LeetCode problems grouped into 12 patterns. Each pattern has a template, a picture to remember it and common mistakes. Each problem has an explanation, a Python solution and tests. 
+
+- 🧠 **[Knowledge](knowledge/README.md)**: What to know per role, as a checklist with free resources, plus study pages with likely interview questions. 
+
+- 📘 **[Guides](guides/)** : [Python cheat sheet](guides/python-cheatsheet.md) [Common mistakes](guides/common-mistakes.md) 
 
 ## Structure
 
@@ -62,4 +62,4 @@ Bug fixes, cleaner solutions, new problems and better resources are welcome: ope
 
 ## Disclaimer & credits
 
-A personal study collection shared to help others. Assessment formats differ between companies and change over time. Problems are from [LeetCode](https://leetcode.com) and [HackerRank](https://www.hackerrank.com); structure partly inspired by [SDE-Interview-and-Prep-Roadmap](https://github.com/aasthas2022/SDE-Interview-and-Prep-Roadmap).
+A personal study collection shared to help others. Assessment formats differ between companies and change over time. Problems are from [LeetCode](https://leetcode.com) and structure partly inspired by [SDE-Interview-and-Prep-Roadmap](https://github.com/aasthas2022/SDE-Interview-and-Prep-Roadmap).
