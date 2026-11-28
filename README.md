@@ -1,4 +1,4 @@
-# Tech Interview Prep
+# Tech Interview Prep Roadmap
 
 Python coding practice and technical interview knowledge for **ML engineer, AI engineer and software engineer** roles.
 
