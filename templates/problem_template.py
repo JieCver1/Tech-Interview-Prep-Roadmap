@@ -5,6 +5,8 @@ https://leetcode.com/problems/problem-slug/
 Pattern:    <pattern name>
 Complexity: O(?) time, O(?) space (optimal) | O(?) time, O(?) space (original)
 
+Problem: description
+
 Hints:
 1. <Nudge 1 — e.g., why brute force is slow>
 2. <Nudge 2 — e.g., the data structure or invariant that unlocks it>
