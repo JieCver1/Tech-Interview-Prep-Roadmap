@@ -1,6 +1,6 @@
 # Python for LeetCode — Cheat Sheet
 
-Keep it open while practising. [PDF version](../assets/Python-LeetCode-Cheatsheet.pdf)
+Keep it open while practising.
 
 ## Imports (put at the top)
 
@@ -9,6 +9,14 @@ from collections import Counter, defaultdict, deque, OrderedDict
 import heapq, bisect, math
 from functools import lru_cache   # or @cache
 from itertools import accumulate, combinations, permutations, product
+```
+
+## Re
+```python
+# Regular expression operations library python
+
+
+
 ```
 
 ## String (immutable!)
@@ -90,6 +98,7 @@ for k, v in d.items(): ...
 d.keys(); d.values()
 sorted(d, key=d.get)   # keys by value
 {x: i for i, x in enumerate(a)}  # comprehension
+mapping = {")": "(", "}": "{", "]": "["} # Maps each closing bracket to its expected opening partner for $O(1)$ lookup
 ```
 
 Keys must be **hashable**: str, int, tuple ✔ · list, set, dict ✘ → use `tuple(lst)`.
