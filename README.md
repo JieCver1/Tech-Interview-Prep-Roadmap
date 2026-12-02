@@ -91,3 +91,8 @@ Bug fixes, cleaner solutions, new problems, and better resources are welcome—o
 ## Disclaimer & credits
 
 A personal study collection shared to help others. Assessment formats differ between companies and change over time. Problems are from [LeetCode](https://leetcode.com) and structure partly inspired by [SDE-Interview-and-Prep-Roadmap](https://github.com/aasthas2022/SDE-Interview-and-Prep-Roadmap).
+## Notion sync
+
+Every push that changes `coding/leetcode-notes/` runs [`.github/workflows/notion-sync.yml`](.github/workflows/notion-sync.yml), which updates a Notion tracker database through [`scripts/sync_notion.py`](scripts/sync_notion.py). Rows are matched by **LC #**: the repo fills Problem, Difficulty, Pattern, Link, GitHub Code and Optimal Logic, moves "To do" to "Done", and leaves manual columns (confidence, mistake log, time taken) alone.
+
+To use it in your fork: create a Notion integration, connect it to your tracker database, and add two repository secrets, `NOTION_TOKEN` and `NOTION_DATABASE_ID`. Check parsing locally with `python scripts/sync_notion.py --dry-run`.

@@ -1,0 +1,26 @@
+name: Sync to Notion
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "coding/leetcode-notes/**"
+      - "scripts/sync_notion.py"
+  workflow_dispatch:        # "Run workflow" button in the Actions tab
+
+concurrency: notion-sync    # never run two syncs at once
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Sync problems to the LeetCode Training Tracker
+        env:
+          NOTION_TOKEN: ${{ secrets.NOTION_TOKEN }}
+          NOTION_DATABASE_ID: ${{ secrets.NOTION_DATABASE_ID }}
+        run: python scripts/sync_notion.py

@@ -1,16 +1,30 @@
 """
-Zero-dependency Notion upsert sync matching your exact original Notion columns.
-Updates existing Notion rows by LC # (preserving manual logs) or creates missing ones.
+Sync the LeetCode problem files in this repo to the Notion "LeetCode Training Tracker".
+
+For every coding/leetcode-notes/<NN-pattern>/<NNNN_title>.py it upserts one Notion row, matched by "LC #":
+  - repo-owned columns are overwritten: Problem, LC #, Difficulty, Pattern, Link, GitHub Code, Optimal Logic
+  - Status "To do" -> "Done" (Retry / Solved / Done are left as you set them)
+  - Date done is filled with today only if it is empty
+  - your manual columns (Confidence, Mistake log, Time taken, Week, Planned) are never touched
+
+Env: NOTION_TOKEN, NOTION_DATABASE_ID, optional GITHUB_REPOSITORY / GITHUB_REF_NAME (set by GitHub Actions).
+Usage: python scripts/sync_notion.py [--dry-run]     (dry run needs no token)
+Zero dependencies.
 """
+import datetime
 import json
 import os
 import pathlib
 import re
+import sys
+import urllib.error
+import urllib.parse
 import urllib.request
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
-matches = list(REPO_ROOT.rglob("01-*"))
-CODING_ROOT = matches[0].parent if matches else (REPO_ROOT / "coding" / "leetcode-notes")
+CODING_ROOT = REPO_ROOT / "coding" / "leetcode-notes"
+REPO = os.environ.get("GITHUB_REPOSITORY", "JieCver1/tech-interview-prep")
+BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
 
 PATTERN_MAP = {
     "01-hash-map": "Hash Map",
@@ -26,109 +40,122 @@ PATTERN_MAP = {
     "11-graphs": "Graphs",
     "12-design": "Matrix & Design",
     "13-strings": "Strings & Regex",
+    "14-dynamic-programming": "Dynamic Programming",
+    "15-sql": "SQL",
 }
 
-TIME_LIMITS = {"Easy": 15, "Medium": 25, "Hard": 40}
+HEADER = re.compile(r"LC (\d+)\s*[·-]\s*(.+?)\s*[·-]\s*(Easy|Medium|Hard)\b")
+LINK = re.compile(r"https://leetcode\.com/problems/[\w-]+/?")
+KEY_LOGIC = re.compile(r"Key logic:\s*\n(.+?)(?=\n\s*\n|\"\"\")", re.S)            # the whole section
+OPTIMAL = re.compile(r"^\s*[-*]\s*Optimal[^:\n]*:\s*(.+?)(?=\n\s*[-*]\s|\Z)", re.S | re.M)  # its "- Optimal…" bullet
 
 
-def notion_api(method: str, path: str, token: str, payload: dict | None = None) -> dict:
-    req = urllib.request.Request(
-        f"https://api.notion.com/v1{path}",
-        data=json.dumps(payload).encode("utf-8") if payload is not None else None,
-        method=method,
-        headers={
-            "Authorization": f"Bearer {token}",
-            "Notion-Version": "2022-06-28",
-            "Content-Type": "application/json",
-        },
-    )
-    with urllib.request.urlopen(req) as resp:
-        return json.loads(resp.read().decode("utf-8"))
-
-
-def extract_optimal_logic(text: str) -> str:
-    m = re.search(
-        r"Key logic:\s*\n\s*[-*]\s*Optimal(?:\s*\([^)]+\))?:\s*(.+?)(?=\n\s*[-*]|\n\s*Pitfalls|\n\"\"\")",
-        text,
-        re.DOTALL,
-    )
-    return " ".join(line.strip() for line in m.group(1).splitlines()) if m else ""
+def optimal_logic(text: str) -> str:
+    """The '- Optimal (...):' bullet of the Key logic section, or the whole section if there is no such bullet."""
+    sec = KEY_LOGIC.search(text)
+    if not sec:
+        return ""
+    opt = OPTIMAL.search(sec.group(1))
+    return " ".join((opt or sec).group(1).split())[:2000]
 
 
 def scan_repo() -> list[dict]:
     items = []
     for folder in sorted(p for p in CODING_ROOT.iterdir() if p.is_dir() and p.name[:2].isdigit()):
-        readme = folder / "README.md"
-        if not readme.exists():
-            continue
-        first_line = readme.read_text(encoding="utf-8").splitlines()[0].lstrip("# ")
-        fallback_title = first_line.split(" · ", 1)[1] if " · " in first_line else first_line
-
+        pattern = PATTERN_MAP.get(folder.name) or folder.name[3:].replace("-", " ").title()
         for f in sorted(folder.glob("[0-9]*.py")):
             text = f.read_text(encoding="utf-8")
-            m = re.search(r"LC (\d+)\s*[·-]\s*(.+?)\s*[·-]\s*(Easy|Medium|Hard)", text)
+            m = HEADER.search(text)
             if not m:
+                print(f"  skip (no 'LC n - Title - Difficulty' header): {f.relative_to(REPO_ROOT)}")
                 continue
-            url_m = re.search(r"(https://leetcode\.com/problems/[^\s]+)", text)
-            diff = m.group(3).strip()
+            link = LINK.search(text)
+            rel = urllib.parse.quote(f.relative_to(REPO_ROOT).as_posix())
             items.append({
                 "lc": int(m.group(1)),
                 "title": m.group(2).strip(),
-                "difficulty": diff,
-                "pattern": PATTERN_MAP.get(folder.name, fallback_title),
-                "limit": TIME_LIMITS.get(diff, 25),
-                "link": url_m.group(1) if url_m else "",
-                "optimal_logic": extract_optimal_logic(text),
+                "difficulty": m.group(3),
+                "pattern": pattern,
+                "link": link.group(0) if link else None,
+                "github": f"https://github.com/{REPO}/blob/{BRANCH}/{rel}",
+                "optimal": optimal_logic(text),
             })
     return sorted(items, key=lambda x: x["lc"])
 
 
-def main() -> None:
-    token = os.environ["NOTION_TOKEN"]
-    db_id = os.environ["NOTION_DATABASE_ID"]
+def notion(method: str, path: str, payload: dict | None = None) -> dict:
+    req = urllib.request.Request(
+        f"https://api.notion.com/v1{path}",
+        data=json.dumps(payload).encode() if payload is not None else None,
+        method=method,
+        headers={
+            "Authorization": f"Bearer {os.environ['NOTION_TOKEN']}",
+            "Notion-Version": "2022-06-28",
+            "Content-Type": "application/json",
+        },
+    )
+    try:
+        with urllib.request.urlopen(req) as resp:
+            return json.loads(resp.read())
+    except urllib.error.HTTPError as e:
+        sys.exit(f"Notion API {e.code} on {method} {path}: {e.read().decode()}")
 
-    # Index existing Notion rows by LC #
-    existing, cursor = {}, None
+
+def existing_rows(db_id: str) -> dict[int, dict]:
+    rows, cursor = {}, None
     while True:
-        body = {"start_cursor": cursor} if cursor else {}
-        res = notion_api("POST", f"/databases/{db_id}/query", token, body)
-        for page in res.get("results", []):
+        res = notion("POST", f"/databases/{db_id}/query", {"start_cursor": cursor} if cursor else {})
+        for page in res["results"]:
             lc = page["properties"].get("LC #", {}).get("number")
             if lc is not None:
-                existing[int(lc)] = page
+                rows[int(lc)] = page
         if not res.get("has_more"):
-            break
-        cursor = res.get("next_cursor")
+            return rows
+        cursor = res["next_cursor"]
 
-    updated = created = 0
-    for prob in scan_repo():
-        page = existing.get(prob["lc"])
-        props = {
-            "Problem": {"title": [{"text": {"content": prob["title"]}}]},
-            "LC #": {"number": prob["lc"]},
-            "Difficulty": {"select": {"name": prob["difficulty"]}},
-            "Pattern": {"select": {"name": prob["pattern"]}},
-            "Limit (min)": {"number": prob["limit"]},
-            "Optimal Logic": {
-                "rich_text": [{"text": {"content": prob["optimal_logic"][:2000]}}]
-                if prob["optimal_logic"] else []
-            },
-        }
-        if prob["link"]:
-            props["Link"] = {"url": prob["link"]}
 
+def properties(p: dict) -> dict:
+    props = {
+        "Problem": {"title": [{"text": {"content": p["title"]}}]},
+        "LC #": {"number": p["lc"]},
+        "Difficulty": {"select": {"name": p["difficulty"]}},
+        "Pattern": {"select": {"name": p["pattern"]}},
+        "GitHub Code": {"url": p["github"]},
+        "Optimal Logic": {"rich_text": [{"text": {"content": p["optimal"]}}] if p["optimal"] else []},
+    }
+    if p["link"]:
+        props["Link"] = {"url": p["link"]}
+    return props
+
+
+def main() -> None:
+    problems = scan_repo()
+    if "--dry-run" in sys.argv:
+        for p in problems:
+            print(f"LC {p['lc']:>4} | {p['difficulty']:<6} | {p['pattern']:<16} | {p['title']}"
+                  f" | optimal: {'yes' if p['optimal'] else 'MISSING'}")
+        print(f"{len(problems)} problems found (dry run, nothing sent).")
+        return
+
+    db_id = os.environ["NOTION_DATABASE_ID"]
+    rows = existing_rows(db_id)
+    today = datetime.date.today().isoformat()
+    created = updated = 0
+    for p in problems:
+        props = properties(p)
+        page = rows.get(p["lc"])
+        status = ((page or {}).get("properties", {}).get("Status", {}).get("status") or {}).get("name")
+        if status in (None, "To do"):
+            props["Status"] = {"status": {"name": "Done"}}
+        if not ((page or {}).get("properties", {}).get("Date done", {}).get("date")):
+            props["Date done"] = {"date": {"start": today}}
         if page:
-            status_obj = page["properties"].get("Status", {}).get("status")
-            current_status = status_obj.get("name") if status_obj else None
-            if current_status in (None, "To do", "To Do"):
-                props["Status"] = {"status": {"name": "Done"}}
-            notion_api("PATCH", f"/pages/{page['id']}", token, {"properties": props})
+            notion("PATCH", f"/pages/{page['id']}", {"properties": props})
             updated += 1
         else:
-            props["Status"] = {"status": {"name": "Done"}}
-            notion_api("POST", "/pages", token, {"parent": {"database_id": db_id}, "properties": props})
+            notion("POST", "/pages", {"parent": {"database_id": db_id}, "properties": props})
             created += 1
-
+        print(f"  {'updated' if page else 'created'} LC {p['lc']} {p['title']}")
     print(f"Notion synced: {updated} updated, {created} created.")
 
 
