@@ -93,6 +93,12 @@ Bug fixes, cleaner solutions, new problems, and better resources are welcome—o
 A personal study collection shared to help others. Assessment formats differ between companies and change over time. Problems are from [LeetCode](https://leetcode.com) and structure partly inspired by [SDE-Interview-and-Prep-Roadmap](https://github.com/aasthas2022/SDE-Interview-and-Prep-Roadmap).
 ## Notion sync
 
-Every push that changes `coding/leetcode-notes/` runs [`.github/workflows/notion-sync.yml`](.github/workflows/notion-sync.yml), which updates a Notion tracker database through [`scripts/sync_notion.py`](scripts/sync_notion.py). Rows are matched by **LC #**: the repo fills Problem, Difficulty, Pattern, Link, GitHub Code and Optimal Logic, moves "To do" to "Done", and leaves manual columns (confidence, mistake log, time taken) alone.
+Track your progress in Notion automatically: every push that adds or changes a solution in `coding/leetcode-notes/` updates a Notion database via a GitHub Action, matched by **LC #**. The repo fills Problem, Difficulty, Pattern, Link, GitHub Code and Optimal Logic; your own columns (confidence, mistake log, time taken…) are never touched.
 
-To use it in your fork: create a Notion integration, connect it to your tracker database, and add two repository secrets, `NOTION_TOKEN` and `NOTION_DATABASE_ID`. Check parsing locally with `python scripts/sync_notion.py --dry-run`.
+**Set it up in your fork in ~10 minutes:** [Notion sync setup guide](guides/notion-sync-setup.md)
+
+1. Fork the repo and enable Actions
+2. Create a Notion database with the required properties
+3. Create a Notion integration and share the database with it
+4. Add the `NOTION_TOKEN` and `NOTION_DATABASE_ID` secrets
+5. Run **Actions → Sync to Notion**
