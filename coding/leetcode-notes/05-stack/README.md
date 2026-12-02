@@ -1,46 +1,50 @@
 # 05 · Stack
 
-**When to use:** matching brackets, nesting, "next greater element", undo
+**When to use:** matching/nested brackets (`()[]{}`), Last-In First-Out (LIFO) reversal/undo, expression evaluation, or tracking running state synchronized with stack depth
 
-**Picture:** A pile of plates: the last one on is the first one off (LIFO).
+**Picture:** A spring-loaded stack of plates: you can only add to or remove from the very top.
 
 **Template:**
 ```python
 stack = []
-for c in s:
-    if opens(c): stack.append(c)
-    elif not stack or stack.pop() != match(c):
-        return False
+mapping = {")": "(", "}": "{", "]": "["}
+
+for ch in s:
+    if ch in mapping:
+        if not stack or stack.pop() != mapping[ch]:
+            return False
+    else:
+        stack.append(ch)
 return not stack
 ```
+
+**Typical Complexity:** `O(n)` time (`O(1)` per push/pop), `O(n)` space
 
 [All patterns](../README.md)
 
 **Problems:**
-- [ ] [LC 20 · Valid Parentheses](0020_valid_parentheses.py)
-- [ ] [LC 155 · Min Stack](0155_min_stack.py)
-- [ ] [LC 394 · Decode String](0394_decode_string.py)
-- [ ] LC 739 · Daily Temperatures _(practice, no solution yet)_
-- [ ] LC 150 · Evaluate Reverse Polish Notation _(practice, no solution yet)_
+- [x] [LC 20 · Valid Parentheses](0020_valid_parentheses.py)
+- [x] [LC 155 · Min Stack](0155_min_stack.py)
+- [ ] LC 150 · Evaluate Reverse Polish Notation *(practice, no solution yet)*
+- [ ] LC 739 · Daily Temperatures *(practice, no solution yet)*
 
 **Common mistakes:**
-- `pop()` on an empty stack → check `not stack` first
-- Forgetting `return not stack` (leftover openers)
+- Calling `stack.pop()` or `stack[-1]` without checking `if not stack:` first (`IndexError` on leading closing brackets)
+- Returning `True` at the end of `LC 20` instead of `not stack` (leaving unclosed opening brackets like `"((("` undetected)
 
 ---
 
 ## LC 20 · Valid Parentheses (Easy)
 
-**Pattern:** stack
+**Pattern:** stack (LIFO matching)
 
-**Key logic:** the most recently opened bracket must close first (LIFO). Push openers. On a closer, the stack top must be the matching opener. At the end the stack must be empty.
+**Key logic:** push every opening bracket onto `stack`. When encountering a closing bracket (`char in mapping`), verify `stack` is non-empty and `stack.pop() == mapping[char]`. Return `not stack` at the end so any unclosed opening brackets return `False`.
 
 **Complexity:** O(n) time, O(n) space.
 
-**Pitfalls:**
-- A closer arriving with an empty stack (`"]"`) is invalid.
-- Leftover openers at the end (`"("`) are invalid.
-- Quick check: an odd length is always invalid.
+**Pitfalls / follow-ups:**
+- Strings starting with a closing bracket (`"]"`) raise `IndexError` without checking `if not stack:` before `.pop()`.
+- Strings with only opening brackets (`"(("`) pass the loop without mismatching, requiring `return not stack`.
 
 ---
 
@@ -50,33 +54,15 @@ return not stack
 
 ## LC 155 · Min Stack (Medium)
 
-**Pattern:** stack storing an auxiliary value
+**Pattern:** stack (auxiliary running-minimum stack)
 
-**Key logic:** each stack entry stores `(value, min of the stack up to here)`. The minimum for any stack state is fixed when that entry is pushed, so a pop automatically "restores" the previous minimum. All operations are O(1).
+**Key logic:** maintain two synchronized stacks: `stack` for pushed values and `min_stack` where `min_stack[-1]` always stores the minimum of all elements at or below that depth. On `push(val)`, push `val` to `stack` and `min(val, min_stack[-1])` to `min_stack`; on `pop()`, pop both together so `getMin()` returns `min_stack[-1]` in O(1).
 
-**Complexity:** O(1) per operation, O(n) space.
+**Complexity:** O(1) time per operation (`push`, `pop`, `top`, `getMin`), O(n) space.
 
-**Alternative:** a second stack that pushes only when `val <= current min`. It saves space, but use `<=`, not `<`, because duplicate minimums need to be kept.
+**Pitfalls / follow-ups:**
+- In the space-optimized variant (pushing onto `min_stack` only on new minimums), use `val <= min_stack[-1]` rather than `<` so duplicate minimums (`push(0), push(0), pop()`) don't pop `min_stack` prematurely.
 
 ---
 
 **Code + tests:** [`0155_min_stack.py`](0155_min_stack.py)
-
----
-
-## LC 394 · Decode String (Medium)
-
-**Pattern:** stack (handles nesting)
-
-**Key logic:** on `[`, push the context `(string built so far, repeat count)` and start fresh. On `]`, pop and compute `prev + cur * k`. Digits accumulate as `num*10 + d` to support multi-digit counts.
-
-**Complexity:** O(output length) time and space.
-
-**Pitfalls:**
-- Multi-digit numbers like `10[a]`.
-- Reset `num = 0` after pushing.
-- In Java/C++, use a StringBuilder, because repeated string concatenation is quadratic.
-
----
-
-**Code + tests:** [`0394_decode_string.py`](0394_decode_string.py)

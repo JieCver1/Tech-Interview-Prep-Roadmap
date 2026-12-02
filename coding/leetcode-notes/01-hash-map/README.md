@@ -16,15 +16,19 @@ for i, x in enumerate(nums):
 [All patterns](../README.md)
 
 **Problems:**
-- [ ] [LC 1 · Two Sum](0001_two_sum.py)
-- [ ] [LC 49 · Group Anagrams](0049_group_anagrams.py)
-- [ ] [LC 347 · Top K Frequent Elements](0347_top_k_frequent_elements.py)
-- [ ] LC 128 · Longest Consecutive Sequence _(practice, no solution yet)_
+- [x] [LC 1 · Two Sum](0001_two_sum.py)
+- [x] [LC 49 · Group Anagrams](0049_group_anagrams.py)
+- [x] [LC 128 · Longest Consecutive Sequence](0128_longest_consecutive_sequence.py)
+- [x] [LC 217 · Contains Duplicate](0217_contains_duplicate.py)
+- [x] [LC 242 · Valid Anagram](0242_valid_anagram.py)
+- [x] [LC 347 · Top K Frequent Elements](0347_top_k_frequent_elements.py)
+- [x] [LC 819 · Most Common Word](0819_most_common_word.py)
 
 **Common mistakes:**
-- Using `[]` (list) instead of `{}` (dict)
-- `count[x] = +1` sets to 1; use `count.get(x, 0) + 1`
+- Using `[]` (list) instead of `{}` (dict) or `set()`, turning O(1) lookups into O(n) scans
+- `count[x] = +1` sets to 1; use `count.get(x, 0) + 1` or `Counter`
 - Lists aren't hashable → use `tuple(...)` as a key
+- In `LC 128`, iterating over `nums` instead of `set(nums)` repeats inner walks on duplicates
 
 ---
 
@@ -65,6 +69,60 @@ for i, x in enumerate(nums):
 
 ---
 
+## LC 128 · Longest Consecutive Sequence (Medium)
+
+**Pattern:** hash set (sequence start detection)
+
+**Key logic:** convert `nums` into `num_set` for O(1) lookups. Only start counting upward (`while (current_num + 1) in num_set`) when `(num - 1) not in num_set`—meaning `num` is the true start of a sequence. Each element is visited at most twice across the entire run.
+
+**Complexity:** O(n) time, O(n) space. Sorting is O(n log n) time, O(1) extra space.
+
+**Pitfalls / follow-ups:**
+- Loop over `num_set` rather than `nums` so duplicate values don't trigger redundant inner walks.
+- Empty list `[]` returns `0`; single-element list `[x]` returns `1`.
+
+---
+
+**Code + tests:** [`0128_longest_consecutive_sequence.py`](0128_longest_consecutive_sequence.py)
+
+---
+
+## LC 217 · Contains Duplicate (Easy)
+
+**Pattern:** hash set (existence check)
+
+**Key logic:** maintain a `seen` set while scanning `nums`. If `x in seen`, return `True` immediately; otherwise add `x` to `seen`.
+
+**Complexity:** O(n) time, O(n) space. Sorting adjacent comparison is O(n log n) time, O(1) extra space.
+
+**Pitfalls / follow-ups:**
+- Empty or single-element arrays (`len(nums) <= 1`) always return `False`.
+- If O(n) auxiliary space is disallowed, sort `nums` in-place and check `nums[i] == nums[i + 1]`.
+
+---
+
+**Code + tests:** [`0217_contains_duplicate.py`](0217_contains_duplicate.py)
+
+---
+
+## LC 242 · Valid Anagram (Easy)
+
+**Pattern:** hash map / fixed-size frequency array
+
+**Key logic:** check `len(s) == len(t)` first, then count character frequencies in `s` and subtract character frequencies in `t` (using `Counter(s) == Counter(t)` or a 26-slot array). Any non-zero count means not an anagram.
+
+**Complexity:** O(n) time, O(1) space for lowercase a–z (O(k) space for Unicode character sets). Sorting both strings is O(n log n).
+
+**Pitfalls / follow-ups:**
+- Early exit on `len(s) != len(t)` avoids unnecessary work.
+- Follow-up ("Unicode inputs?"): use `collections.Counter` / `dict` instead of a fixed 26-element list.
+
+---
+
+**Code + tests:** [`0242_valid_anagram.py`](0242_valid_anagram.py)
+
+---
+
 ## LC 347 · Top K Frequent Elements (Medium)
 
 **Pattern:** counting + bucket sort (or heap)
@@ -81,3 +139,21 @@ for i, x in enumerate(nums):
 ---
 
 **Code + tests:** [`0347_top_k_frequent_elements.py`](0347_top_k_frequent_elements.py)
+
+---
+
+## LC 819 · Most Common Word (Easy)
+
+**Pattern:** hash set + hash map (normalization + frequency count)
+
+**Key logic:** convert `banned` to `banned_set` for O(1) membership checks. Lowercase `paragraph` and extract contiguous `[a-z]+` tokens with `re.findall(r"[a-z]+", paragraph.lower())` so adjacent punctuation splits cleanly. Count non-banned words with `Counter` and return `counts.most_common(1)[0][0]`.
+
+**Complexity:** O(n + m) time, O(n + m) space (`n = len(paragraph)`, `m = total chars in banned`).
+
+**Pitfalls / follow-ups:**
+- Plain `.split()` fails on inputs like `"b,b,b,c"` where commas have no spaces; `re.findall(r"[a-z]+", ...)` (or replacing non-letters with spaces before `.split()`) handles it cleanly.
+- Convert `banned` to a `set` *before* filtering words so each lookup is O(1).
+
+---
+
+**Code + tests:** [`0819_most_common_word.py`](0819_most_common_word.py)

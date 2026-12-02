@@ -1,3 +1,5 @@
 __pycache__/
 .pytest_cache/
 *.pyc
+notion_problems.csv
+.notion_synced.json

@@ -1,39 +1,51 @@
-# 04 · Prefix / Suffix Sums
+# 04 · Prefix Sum (Prefix & Suffix)
 
-**When to use:** subarray sums, "everything except me", range queries
+**When to use:** subarray range queries, subarray sums equal to `k`, or left-and-right aggregate products/sums excluding index `i` without division
 
-**Picture:** A running total: any range is just the difference of two totals.
+**Picture:** Pre-accumulated running totals from the left (and optionally from the right) so every excluded-self or range query resolves in `O(1)`.
 
 **Template:**
 ```python
-pre = [0]
-for x in nums:
-    pre.append(pre[-1] + x)
-# sum of nums[i:j] = pre[j] - pre[i]
+n = len(nums)
+answer = [1] * n
+
+prefix = 1
+for i in range(n):
+    answer[i] = prefix
+    prefix *= nums[i]
+
+suffix = 1
+for i in range(n - 1, -1, -1):
+    answer[i] *= suffix
+    suffix *= nums[i]
 ```
+
+**Typical Complexity:** `O(n)` time, `O(1)` extra space (or `O(n)` for range-query prefix array)
 
 [All patterns](../README.md)
 
 **Problems:**
-- [ ] [LC 238 · Product of Array Except Self](0238_product_of_array_except_self.py)
-- [ ] LC 560 · Subarray Sum Equals K _(practice, no solution yet)_
-- [ ] LC 525 · Contiguous Array _(practice, no solution yet)_
+- [x] [LC 238 · Product of Array Except Self](0238_product_of_array_except_self.py)
+- [ ] LC 560 · Subarray Sum Equals K *(practice, no solution yet)*
+- [ ] LC 303 · Range Sum Query - Immutable *(practice, no solution yet)*
 
 **Common mistakes:**
-- Writing `res[i] = pre` after updating `pre` (off by one)
-- Using division (breaks on zeros)
+- Updating `prefix` or `suffix` *before* writing into `answer[i]`, which includes `nums[i]` in its own result
+- Dividing total product by `nums[i]`, which breaks on zeros and violates no-division constraints
 
 ---
 
 ## LC 238 · Product of Array Except Self (Medium)
 
-**Pattern:** prefix / suffix products
+**Pattern:** prefix & suffix products
 
-**Key logic:** `answer[i] = (product of everything left of i) × (product of everything right of i)`. Pass 1 (left→right) writes the prefix product into `res`. Pass 2 (right→left) multiplies in a running suffix product. No division is needed, so zeros are handled automatically.
+**Key logic:** every `answer[i]` equals `(product of all elements left of i) * (product of all elements right of i)`. Write running `prefix` products directly into `answer` on a forward pass, then multiply by a running `suffix` product on a backward pass.
 
-**Complexity:** O(n) time, O(1) extra space (the output array doesn't count).
+**Complexity:** O(n) time, O(1) extra space (excluding the returned `answer` array).
 
-**Pitfalls:** division is forbidden by the problem, and it breaks on zeros anyway. Write `res[i] = pre` **before** updating `pre`.
+**Pitfalls / follow-ups:**
+- Write `answer[i]` *before* multiplying `prefix *= nums[i]` / `suffix *= nums[i]` so index `i` is excluded.
+- Handles zeros naturally without special branches: one zero yields all `0`s except at the zero's index; two or more zeros yield all `0`s.
 
 ---
 

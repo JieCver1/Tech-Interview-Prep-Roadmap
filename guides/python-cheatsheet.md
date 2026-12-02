@@ -5,18 +5,22 @@ Keep it open while practising.
 ## Imports (put at the top)
 
 ```python
+import re
 from collections import Counter, defaultdict, deque, OrderedDict
 import heapq, bisect, math
 from functools import lru_cache   # or @cache
 from itertools import accumulate, combinations, permutations, product
 ```
 
-## Re
+## Re (Regular Expressions)
+
 ```python
-# Regular expression operations library python
-
-
-
+import re
+re.findall(r"[a-z]+", s.lower())     # extract all lowercase words, ignoring punctuation
+p = re.compile(r"^(?:...){3}...$")   # pre-compile pattern for repeated reuse
+p.fullmatch(s)                       # match ENTIRE string (prevents trailing \n or junk)
+re.sub(r"[^a-z0-9]", "", s.lower())  # strip everything except lowercase alphanumeric
+# Non-capturing group: (?:...)   Exact count: {1,4}   Escape literal dot: \.
 ```
 
 ## String (immutable!)
@@ -47,7 +51,6 @@ parts = []; parts.append(c); res = "".join(parts)
 ## List
 
 ```python
-
 a = [] # initialize the list or just []
 
 a = [0] * n                    # 1D
@@ -67,11 +70,10 @@ copy = a[:]      # shallow copy
 [x*2 for x in a if x > 0]       # comprehension
 ```
 
-## Loops & helpers, a is a iterable (like a list, tuple, or string)
+## Loops & helpers, a is an iterable (like a list, tuple, or string)
 
 ```python
-
-enumerate(a) # adds an automatic counter (index) to an  iterable, so you get both the index and the item at the same time during a loop
+enumerate(a) # adds an automatic counter (index) to an iterable, so you get both the index and the item at the same time during a loop
 
 for i, x in enumerate(a): ...       # index + value
 for x, y in zip(a, b): ...          # pair up
@@ -81,8 +83,8 @@ any(x > 0 for x in a); all(...)
 list(accumulate(a))   # prefix sums
 divmod(7, 2) → (3, 1)
 
-tuple(a) # make a iterable structure in key
-list(a) # make a in format of list
+tuple(a) # make an iterable hashable for dict/set keys
+list(a)  # convert iterable to list
 ```
 
 ## Dict (hash map) — O(1) avg
@@ -98,7 +100,7 @@ for k, v in d.items(): ...
 d.keys(); d.values()
 sorted(d, key=d.get)   # keys by value
 {x: i for i, x in enumerate(a)}  # comprehension
-mapping = {")": "(", "}": "{", "]": "["} # Maps each closing bracket to its expected opening partner for $O(1)$ lookup
+mapping = {")": "(", "}": "{", "]": "["} # Maps each closing bracket to its expected opening partner for O(1) lookup
 ```
 
 Keys must be **hashable**: str, int, tuple ✔ · list, set, dict ✘ → use `tuple(lst)`.
@@ -106,13 +108,21 @@ Keys must be **hashable**: str, int, tuple ✔ · list, set, dict ✘ → use `t
 ## defaultdict / Counter
 
 ```python
-g = defaultdict(list); g[u].append(v)  # graph adj
-cnt = defaultdict(int); cnt[x] += 1
-c = Counter("aab")       # {'a':2,'b':1}
-c["z"]                   # 0, no KeyError
-c.most_common(k)         # [(elem, count)...] top k
-Counter(s) == Counter(t) # anagram check
-c1 - c2 ; c1 + c2        # drops counts ≤ 0
+from collections import Counter, defaultdict
+
+g = defaultdict(list); g[u].append(v)   # graph adj / grouping
+cnt = defaultdict(int); cnt[x] += 1     # manual counting
+
+c = Counter("aab")                      # Counter({'a': 2, 'b': 1}) — O(n) build
+c = Counter(w for w in words if w not in banned_set)  # count with generator filter
+c["z"]                                  # 0 (missing key returns 0, never KeyError)
+c.most_common(k)                        # [(elem, count), ...] top k — O(n log k)
+c.most_common(1)[0][0]                  # single most frequent element
+Counter(s) == Counter(t)                # anagram / multiset equality check — O(n)
+c1 - c2; c1 + c2                        # multiset diff/sum (drops counts ≤ 0)
+c.subtract(t)                           # subtract counts in-place (keeps 0 and negative!)
+list(c.elements())                      # expand back: ['a', 'a', 'b']
+c.total()                               # sum of all counts (Python 3.10+)
 ```
 
 ## Set — O(1) avg
@@ -215,6 +225,7 @@ s[0] = "x"       # ✘ strings immutable
 stack.pop()      # ✘ on empty → IndexError
 def f(a=[]):     # ✘ mutable default shared
 is vs ==         # is = same object (nodes), == = equal value
+re.match(p, s)   # ✘ allows trailing chars/newlines → use re.fullmatch(p, s)
 ```
 
 ## Learned while practising
@@ -236,5 +247,25 @@ sorted(d, key=d.get, reverse=True) # dict keys sorted by value, biggest first
 > Add anything you had to look up while solving problems. Format: `code  # what it does — problem where I needed it`
 
 ```python
+# Counter & canonical keys
+counts = Counter(nums)                  # frequency map in O(n) — LC 347
+counts = Counter(w for w in words if w not in banned_set)  # filtered count — LC 819
+counts.most_common(1)[0][0]             # extract top word directly — LC 819
+Counter(s) == Counter(t)                # one-liner anagram check — LC 242
+counts = [0] * 26; counts[ord(c) - ord("a")] += 1; key = tuple(counts)  # O(k) anagram key — LC 49
+buckets = [[] for _ in range(len(nums) + 1)]  # freq-indexed buckets (size n+1) — LC 347
 
+# Sequence & window tricks
+if (num - 1) not in num_set: ...    # start walk only at sequence heads — LC 128
+if ch in last_seen and last_seen[ch] >= left: left = last_seen[ch] + 1  # jump left safely — LC 3
+window_len = right - left + 1        # inclusive sliding window length — LC 3
+
+# Two-pointer & prefix/suffix guards
+while left < right and not s[left].isalnum(): left += 1  # keep left < right inside skip loop — LC 125
+answer[i] = prefix; prefix *= nums[i]  # write before updating to exclude self — LC 238
+
+# Stack & regex parsing
+min_stack.append(val if not min_stack else min(val, min_stack[-1]))  # sync min per depth — LC 155
+words = re.findall(r"[a-z]+", paragraph.lower())  # split words ignoring adjacent commas — LC 819
+pattern_v4.fullmatch(queryIP)        # strict full-string IPv4/IPv6 check — LC 468
 ```

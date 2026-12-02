@@ -1,64 +1,92 @@
 # Tech Interview Prep Roadmap
 
-Python coding practice and technical interview knowledge for **ML engineer, AI engineer and software engineer** roles.
+Python coding practice and technical interview knowledge for **ML engineer, AI engineer, and software engineer** roles.
 
-- 🧩 **[Coding](coding/README.md)**: LeetCode problems grouped into 12 patterns. Each pattern has a template, a picture to remember it and common mistakes. Each problem has an explanation, a Python solution and tests. 
+- 🧩 **[Coding](coding/README.md)**: LeetCode problems grouped into **13 patterns**. Each pattern folder has a template, a mental picture, common mistakes, and per-problem breakdowns. Every `.py` file is self-contained with structured study notes, optimal + original implementations, and `pytest` assertions.
+- 🧠 **[Knowledge](knowledge/README.md)**: What to know per role, as a checklist with free resources, plus study pages with likely interview questions.
+- 📘 **[Guides](guides/)**: [Python cheat sheet](guides/python-cheatsheet.md) · [Common mistakes](guides/common-mistakes.md)
 
-- 🧠 **[Knowledge](knowledge/README.md)**: What to know per role, as a checklist with free resources, plus study pages with likely interview questions. 
-
-- 📘 **[Guides](guides/)** : [Python cheat sheet](guides/python-cheatsheet.md) [Common mistakes](guides/common-mistakes.md) 
+---
 
 ## Structure
 
+```text
+├── README.md                         this roadmap & workflow overview
+├── coding/
+│   ├── README.md                     auto-generated index & progress tracker
+│   ├── common.py                     ListNode, TreeNode, Node + helpers
+│   ├── 01-hash-map/                  (7 solved)
+│   │   ├── README.md                 pattern: when to use, template, mistakes, deep-dives
+│   │   ├── 0001_two_sum.py           docstring notes + optimal/original solutions + tests
+│   │   └── …
+│   ├── 02-two-pointers/              (1 solved)
+│   ├── 03-sliding-window/            (2 solved)
+│   ├── 04-prefix-sum/                (1 solved)
+│   ├── 05-stack/                     (2 solved)
+│   ├── 06-linked-list/
+│   ├── 07-intervals/
+│   ├── 08-binary-search/
+│   ├── 09-heap/
+│   ├── 10-trees/
+│   ├── 11-graphs/
+│   ├── 12-design/
+│   └── 13-strings/                   (1 solved — parsing, regex & format validation)
+├── knowledge/
+│   ├── README.md                     checklist by role + free resources
+│   ├── 00-shared-base.md             Python, SQL, Git, complexity
+│   ├── 01-ml-engineer.md
+│   ├── 02-ai-engineer.md
+│   ├── 03-software-engineer.md
+│   └── 04-behavioural.md
+├── guides/
+│   ├── python-cheatsheet.md          stdlib snippets, Counter/re/heapq, "My additions"
+│   ├── common-mistakes.md            real bugs hit while solving + fixes
+│   └── hackerrank-guide.md
+├── templates/
+│   ├── problem_template.py           docstring (Problem/Hints/Key logic/Pitfalls) + pytest
+│   └── pattern_template.md           pattern README + per-problem deep-dive card
+├── scripts/
+│   └── build_index.py                rebuilds coding/README.md from folders & docstrings
+└── assets/                           printable cheat sheet (PDF)
 ```
-coding/
-├── README.md                     index of every problem (auto-generated)
-├── common.py                     ListNode, TreeNode, Node + helpers
-├── 01-hash-map/
-│   ├── README.md                 pattern: when to use, template, mistakes, explanations
-│   ├── 0001_two_sum.py           solution + tests in one file
-│   └── …
-└── … 12 pattern folders
-knowledge/
-├── README.md                     checklist by role + free resources
-├── 00-shared-base.md             Python, SQL, Git, complexity
-├── 01-ml-engineer.md
-├── 02-ai-engineer.md
-├── 03-software-engineer.md
-└── 04-behavioural.md
-guides/                           cheat sheet, HackerRank guide, common mistakes
-templates/                        templates for a new problem / pattern
-scripts/build_index.py            rebuilds coding/README.md
-assets/                           printable cheat sheet (PDF)
-```
+
+---
 
 ## How to use
 
-1. **Coding:** go through the [patterns](coding/README.md) in order (01 → 12). Try each problem alone first (max 25 min), then read the explanation and the code.
-2. **Knowledge:** pick your target role in the [knowledge checklist](knowledge/README.md) and write your own short answers on its study page.
-3. Keep a mistakes log and add to the cheat sheet's "My additions" section as you go.
+1. **Coding:** Work through the [patterns](coding/README.md) in order (`01` → `13`). Attempt each problem solo first (25 min cap), then compare against the **Optimal** and **Original** implementations and log any traps in [`guides/common-mistakes.md`](guides/common-mistakes.md).
+2. **Knowledge:** Pick your target role in the [knowledge checklist](knowledge/README.md) and write concise, first-person answers on its study page.
+3. **Cheat sheet:** Keep [`guides/python-cheatsheet.md`](guides/python-cheatsheet.md) open while practising and append new idioms to **"My additions"**.
+
+---
 
 ## Add a problem
 
 ```bash
 cp templates/problem_template.py coding/03-sliding-window/0424_longest_repeating_character_replacement.py
-# fill in the docstring, solution and test
+# fill in the docstring, optimal/original solutions, and test_<title>
 python -m pytest                 # runs every problem's tests
-python scripts/build_index.py    # updates the problem index
+python scripts/build_index.py    # updates coding/README.md
 ```
 
-Files are named `<4-digit LC number>_<title>.py`, so they sort by number and each one runs on its own. A new pattern is a new numbered folder with a `README.md` from `templates/pattern_template.md`.
+- **File naming:** `<4-digit LC number>_<snake_case_title>.py` (e.g., `0125_valid_palindrome.py`) so files sort numerically and run standalone.
+- **Solution order:** Place the **optimal** method first (`solve`), followed by any earlier/brute-force draft (`solve_original`) so both are tested together.
+- **New pattern:** Create `coding/<NN>-<pattern-name>/` with a `README.md` copied from `templates/pattern_template.md`.
+
+---
 
 ## Run the tests
 
 ```bash
 pip install pytest
-python -m pytest
+python -m pytest -v
 ```
+
+---
 
 ## Contributing
 
-Bug fixes, cleaner solutions, new problems and better resources are welcome: open an issue or a pull request following the templates above.
+Bug fixes, cleaner solutions, new problems, and better resources are welcome—open an issue or pull request following the templates in `templates/`.
 
 ## Disclaimer & credits
 

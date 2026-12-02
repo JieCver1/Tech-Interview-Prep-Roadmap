@@ -15,6 +15,9 @@ Each entry: what went wrong → why → the fix.
 | `a = a.sort()` | `.sort()` returns `None` | `a.sort()` or `a = sorted(a)` |
 | `s[0]` on the first line | Crashes on empty input | Check `if not s:` first, or design the loop so it isn't needed |
 | Using a list as a dict key | Lists are unhashable | Convert to `tuple(lst)` or `"".join(lst)` |
+| `paragraph.split()` on text with punctuation | Leaves tokens like `"b,b,b,c"` glued together when there is no space after commas (`LC 819`) | `re.findall(r"[a-z]+", paragraph.lower())` |
+| `re.match(pattern, s)` for validation | Only checks the start of `s`, letting trailing characters or `\n` slip through (`LC 468`) | Use `re.fullmatch(pattern, s)` |
+| Returning `True` at the end of bracket matching | Passes on unclosed opening brackets like `"((("` (`LC 20`) | `return not stack` |
 
 ## Useful Python facts that came up
 
@@ -38,12 +41,36 @@ Each entry: what went wrong → why → the fix.
 - ❌ Three nested loops: O(n³), too slow.
 - ✅ Sort, fix one number, then two pointers on the rest; skip duplicates with `nums[i] == nums[i-1]`.
 
+### Valid Palindrome (LC 125)
+- ❌ Omitting `left < right` inside the inner skipping loops (`while not s[left].isalnum(): left += 1`) → crashes with `IndexError` on strings containing only spaces or punctuation (`" "`).
+- ✅ Always guard inner pointer loops with `while left < right and not s[left].isalnum():`.
+
+### Longest Consecutive Sequence (LC 128)
+- ❌ Starting a streak walk for *every* number in `nums` (or looping over `nums` instead of `set(nums)`), turning O(n) into O(n²).
+- ✅ Convert to `num_set = set(nums)` and only start counting upward when `(num - 1) not in num_set`.
+
+### Best Time to Buy and Sell Stock (LC 121)
+- ❌ Computing `max(prices) - min(prices)` → violates chronological order when the max appears before the min (`[7, 6, 4, 3, 1]` must return `0`, not `6`).
+- ✅ Track a running `cheapest` buy price seen so far and maximize `price - cheapest` in one forward pass.
+
+### Product of Array Except Self (LC 238)
+- ❌ Updating `prefix *= nums[i]` *before* writing `answer[i] = prefix` (includes `nums[i]` in its own product), or dividing total product by `nums[i]` (breaks on zeros).
+- ✅ Write `answer[i] = prefix` first, then update `prefix *= nums[i]` (and repeat in reverse for `suffix`).
+
+### Min Stack (LC 155)
+- ❌ Pushing onto `min_stack` only when `val < min_stack[-1]` (strict `<`) → duplicate minimums (`push(0), push(0), pop()`) empty `min_stack` prematurely on the first `pop()`.
+- ✅ Synchronize both stacks on every `push`/`pop`, or use `<=` (`val <= min_stack[-1]`).
+
 ### Top K Frequent Elements (LC 347)
 - ✅ Count with a dict, then use one of:
   - sort the keys by count: O(n log n)
   - a **min**-heap of size k: O(n log k)
   - **bucket sort** with the frequency as the index: O(n)
 - 🧠 Why a min-heap for the *largest* k: the weakest member sits at the top, ready to be thrown out ("VIP room with k seats").
+
+### Validate IP Address (LC 468)
+- ❌ Allowing leading zeros in IPv4 octets (`"192.168.01.1"`) or missing trailing delimiter checks (`"1.1.1.1."`).
+- ✅ Match the full string with `re.fullmatch` using `(?:[0-9]|[1-9][0-9]|1[0-9]{2}|2[0-4][0-9]|25[0-5])` per IPv4 octet.
 
 ### Merge Two Sorted Lists (LC 21)
 - ❓ Why `return dummy.next` and not `tail.next`? `tail` moves to the end while building, but `dummy` stays fixed before the head.

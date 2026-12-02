@@ -1,48 +1,52 @@
 # 02 · Two Pointers
 
-**When to use:** sorted array, pairs/triplets with a target sum, palindromes
+**When to use:** sorted arrays, palindrome/symmetry checks, or shrinking a search space from both ends (`left`, `right`) in-place without `O(n)` extra memory
 
-**Picture:** Squeeze from both ends: too small → move left up, too big → move right down.
+**Picture:** Two fingers starting at opposite ends of a line, walking inward until they meet in the middle.
 
 **Template:**
 ```python
-nums.sort()
-l, r = 0, len(nums) - 1
-while l < r:
-    s = nums[l] + nums[r]
-    if s == target: ...
-    elif s < target: l += 1        # need bigger
-    else: r -= 1                   # need smaller
+left, right = 0, len(s) - 1
+while left < right:
+    while left < right and not s[left].isalnum():
+        left += 1
+    while left < right and not s[right].isalnum():
+        right -= 1
+    if s[left].lower() != s[right].lower():
+        return False
+    left += 1
+    right -= 1
+return True
 ```
+
+**Typical Complexity:** `O(n)` time, `O(1)` space
 
 [All patterns](../README.md)
 
 **Problems:**
-- [ ] [LC 15 · 3Sum](0015_3sum.py)
-- [ ] LC 11 · Container With Most Water _(practice, no solution yet)_
+- [x] [LC 125 · Valid Palindrome](0125_valid_palindrome.py)
+- [ ] LC 167 · Two Sum II - Input Array Is Sorted *(practice, no solution yet)*
+- [ ] LC 15 · 3Sum *(practice, no solution yet)*
+- [ ] LC 11 · Container With Most Water *(practice, no solution yet)*
 
 **Common mistakes:**
-- Inner loops starting at `a` instead of `a + 1` reuse the same element
-- Forgetting to skip duplicates after sorting (`nums[i] == nums[i-1]`)
+- Forgetting `left < right` inside inner skipping loops, causing an `IndexError` on strings with no valid characters (e.g., `" "`)
+- Using `left <= right` when the center character (`left == right`) does not need comparison
 
 ---
 
-## LC 15 · 3Sum (Medium)
+## LC 125 · Valid Palindrome (Easy)
 
-**Pattern:** sort + two pointers
+**Pattern:** two pointers (opposite ends) / string filtering
 
-**Key logic:** sort the array. Fix `nums[i]`; the problem reduces to Two Sum on the sorted remainder with target `-nums[i]`, solved with pointers `l` and `r`:
-- sum too small → `l += 1`
-- sum too big → `r -= 1`
-- equal → record it, then skip duplicates.
+**Key logic:** place `left = 0` and `right = len(s) - 1`. Skip non-alphanumeric characters in-place from both ends and compare `s[left].lower() == s[right].lower()` until the pointers meet. Filtering into a cleaned list and comparing `clean_s == clean_s[::-1]` also works in O(n) time, but allocates O(n) extra space.
 
-**Complexity:** O(n²) time. Space is O(1) apart from the sort (Python's sort uses O(n)).
+**Complexity:** O(n) time, O(1) space (two pointers). O(n) time, O(n) space (filtered list).
 
-**Pitfalls (where most bugs are):**
-- Skip a duplicate anchor with `i > 0 and nums[i] == nums[i-1]`.
-- After a hit, advance `l` past duplicates.
-- Early exit: if `nums[i] > 0`, no triplet can sum to 0.
+**Pitfalls / follow-ups:**
+- Numbers count as alphanumeric (`isalnum()` is `True` for `'0'-'9'`), so `"0P"` returns `False`.
+- Always guard inner skipping loops with `left < right` so inputs with only punctuation/spaces (`" "`) don't go out of bounds.
 
 ---
 
-**Code + tests:** [`0015_3sum.py`](0015_3sum.py)
+**Code + tests:** [`0125_valid_palindrome.py`](0125_valid_palindrome.py)
