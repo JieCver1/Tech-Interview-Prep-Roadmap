@@ -23,7 +23,7 @@ import urllib.request
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 CODING_ROOT = REPO_ROOT / "coding" / "leetcode-notes"
-REPO = os.environ.get("GITHUB_REPOSITORY", "JieCver1/tech-interview-prep")
+REPO = os.environ.get("GITHUB_REPOSITORY", "JieCver1/Tech-Interview-Prep-Roadmap")
 BRANCH = os.environ.get("GITHUB_REF_NAME", "main")
 
 PATTERN_MAP = {
