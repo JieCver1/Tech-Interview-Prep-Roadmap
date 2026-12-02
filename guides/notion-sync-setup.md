@@ -14,11 +14,10 @@ Click **Fork** on GitHub. The workflow file (`.github/workflows/notion-sync.yml`
 
 **Fastest: duplicate the ready-made template.**
 
-1. Open the [Ctrl + Jie template page](https://sharing-with-jie.notion.site/Ctrl-Jie-425688b22c39801f8ec8fed4d4c87da2?source=copy_link).
+1. Open the [👩🏻‍💻 LeetCode Training Tracker template](https://app.notion.com/p/sharing-with-jie/42a688b22c39801f99c2dc07e8d05bb5?v=9b3688b22c398292a2128832e4bfb7fb&source=copy_link).
 2. Click **Duplicate** (top right) and choose your workspace.
-3. In your copy, open **👩🏻‍💻 LeetCode Training Tracker** and add one property: **`GitHub Code`**, type **URL**. The sync writes the link to your solution there.
 
-It already has every other column below, plus extra views (calendar by planned date, board grouped by pattern) and personal columns like Confidence, Mistake log and Time taken.
+It already has every column below, plus extra views (calendar by planned date, board grouped by pattern) and personal columns like Confidence, Mistake log and Time taken.
 
 **Or build it yourself:** create a full-page database (`/database`) with these properties. Names and types must match exactly.
 

@@ -98,7 +98,7 @@ Track your progress in Notion automatically: every push that adds or changes a s
 **Set it up in your fork in ~10 minutes:** [Notion sync setup guide](guides/notion-sync-setup.md)
 
 1. Fork the repo and enable Actions
-2. Duplicate the [Notion tracker template](https://sharing-with-jie.notion.site/Ctrl-Jie-425688b22c39801f8ec8fed4d4c87da2?source=copy_link) into your workspace (and add a `GitHub Code` URL property)
+2. Duplicate the [Notion tracker template](https://app.notion.com/p/sharing-with-jie/42a688b22c39801f99c2dc07e8d05bb5?v=9b3688b22c398292a2128832e4bfb7fb&source=copy_link) into your workspace
 3. Create a Notion integration and share the database with it
 4. Add the `NOTION_TOKEN` and `NOTION_DATABASE_ID` secrets
 5. Run **Actions → Sync to Notion**
