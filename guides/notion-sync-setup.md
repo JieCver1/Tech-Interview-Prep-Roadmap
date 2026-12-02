@@ -10,9 +10,17 @@ you push coding/leetcode-notes/**.py ──► GitHub Action ──► scripts/s
 
 Click **Fork** on GitHub. The workflow file (`.github/workflows/notion-sync.yml`) comes with it. In your fork, open the **Actions** tab and click **"I understand my workflows, go ahead and enable them"** if GitHub asks.
 
-## 2. Create the tracker database in Notion
+## 2. Get the tracker database in Notion
 
-Create a new **full-page database** (type `/database` on an empty page) and add these properties. Names and types must match exactly; the sync writes to them.
+**Fastest: duplicate the ready-made template.**
+
+1. Open the [Ctrl + Jie template page](https://sharing-with-jie.notion.site/Ctrl-Jie-425688b22c39801f8ec8fed4d4c87da2?source=copy_link).
+2. Click **Duplicate** (top right) and choose your workspace.
+3. In your copy, open **👩🏻‍💻 LeetCode Training Tracker** and add one property: **`GitHub Code`**, type **URL**. The sync writes the link to your solution there.
+
+It already has every other column below, plus extra views (calendar by planned date, board grouped by pattern) and personal columns like Confidence, Mistake log and Time taken.
+
+**Or build it yourself:** create a full-page database (`/database`) with these properties. Names and types must match exactly.
 
 | Property | Type | Filled by |
 |---|---|---|
@@ -26,7 +34,7 @@ Create a new **full-page database** (type `/database` on an empty page) and add 
 | `Status` | Status | sync sets **Done** when it is **To do**; it never overwrites other values |
 | `Date done` | Date | sync fills today's date only if empty |
 
-Select options are created automatically the first time a value appears. For `Status`, keep Notion's default **To do** option and add a **Done** option; add more (e.g. *Retry*) if you like.
+For both options: select options are created automatically the first time a value appears. For `Status`, keep Notion's default **To do** option and add a **Done** option; add more (e.g. *Retry*) if you like.
 
 Add any personal columns you want (Confidence, Mistake log, Time taken, Week…). The sync never touches columns it doesn't know.
 
