@@ -4,7 +4,7 @@ Python coding practice and technical interview knowledge for **ML engineer, AI e
 
 - 🧩 **[Coding](coding/README.md)**: LeetCode problems grouped into **13 patterns**. Each pattern folder has a template, a mental picture, common mistakes, and per-problem breakdowns. Every `.py` file is self-contained with structured study notes, optimal + original implementations, and `pytest` assertions.
 - 🧠 **[Knowledge](knowledge/README.md)**: What to know per role, as a checklist with free resources, plus study pages with likely interview questions.
-- 📘 **[Guides](guides/)**: [Python cheat sheet](guides/python-cheatsheet.md) · [Common mistakes](guides/common-mistakes.md)
+- 📘 **[Guides](guides/)**: [Python cheat sheet](guides/python-cheatsheet.md) · [Common mistakes](guides/common-mistakes.md) · [Notion sync setup](guides/notion-sync-setup.md)
 
 ---
 
