@@ -15,10 +15,10 @@ if pattern.fullmatch(s):
 
 **Typical Complexity:** `O(n)` time, `O(1)` or `O(n)` space
 
-[All patterns](../README.md)
+[All patterns](../README.md) · [Open notebook](13-strings.ipynb)
 
 **Problems:**
-- [x] [LC 468 · Validate IP Address](0468_validate_ip_address.py)
+- [x] [LC 468 · Validate IP Address](13-strings.ipynb)
 - [ ] LC 8 · String to Integer (atoi) *(practice, no solution yet)*
 - [ ] LC 65 · Valid Number *(practice, no solution yet)*
 
@@ -43,4 +43,4 @@ if pattern.fullmatch(s):
 
 ---
 
-**Code + tests:** [`0468_validate_ip_address.py`](0468_validate_ip_address.py)
+**Code + tests:** [`13-strings.ipynb`](13-strings.ipynb)

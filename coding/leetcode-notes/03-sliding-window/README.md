@@ -19,11 +19,11 @@ for right, ch in enumerate(s):
 
 **Typical Complexity:** `O(n)` time, `O(1)` to `O(k)` space
 
-[All patterns](../README.md)
+[All patterns](../README.md) · [Open notebook](03-sliding-window.ipynb)
 
 **Problems:**
-- [x] [LC 3 · Longest Substring Without Repeating Characters](0003_longest_substring_without_repeating_characters.py)
-- [x] [LC 121 · Best Time to Buy and Sell Stock](0121_best_time_to_buy_and_sell_stock.py)
+- [x] [LC 3 · Longest Substring Without Repeating Characters](03-sliding-window.ipynb)
+- [x] [LC 121 · Best Time to Buy and Sell Stock](03-sliding-window.ipynb)
 - [ ] LC 424 · Longest Repeating Character Replacement *(practice, no solution yet)*
 - [ ] LC 567 · Permutation in String *(practice, no solution yet)*
 
@@ -48,7 +48,7 @@ for right, ch in enumerate(s):
 
 ---
 
-**Code + tests:** [`0003_longest_substring_without_repeating_characters.py`](0003_longest_substring_without_repeating_characters.py)
+**Code + tests:** [`03-sliding-window.ipynb`](03-sliding-window.ipynb)
 
 ---
 
@@ -66,4 +66,4 @@ for right, ch in enumerate(s):
 
 ---
 
-**Code + tests:** [`0121_best_time_to_buy_and_sell_stock.py`](0121_best_time_to_buy_and_sell_stock.py)
+**Code + tests:** [`03-sliding-window.ipynb`](03-sliding-window.ipynb)

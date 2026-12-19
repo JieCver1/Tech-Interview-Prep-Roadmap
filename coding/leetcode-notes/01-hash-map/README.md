@@ -13,16 +13,16 @@ for i, x in enumerate(nums):
     seen[x] = i                      # remember it
 ```
 
-[All patterns](../README.md)
+[All patterns](../README.md) · [Open notebook](01-hash-map.ipynb)
 
 **Problems:**
-- [x] [LC 1 · Two Sum](0001_two_sum.py)
-- [x] [LC 49 · Group Anagrams](0049_group_anagrams.py)
-- [x] [LC 128 · Longest Consecutive Sequence](0128_longest_consecutive_sequence.py)
-- [x] [LC 217 · Contains Duplicate](0217_contains_duplicate.py)
-- [x] [LC 242 · Valid Anagram](0242_valid_anagram.py)
-- [x] [LC 347 · Top K Frequent Elements](0347_top_k_frequent_elements.py)
-- [x] [LC 819 · Most Common Word](0819_most_common_word.py)
+- [x] [LC 1 · Two Sum](01-hash-map.ipynb)
+- [x] [LC 49 · Group Anagrams](01-hash-map.ipynb)
+- [x] [LC 128 · Longest Consecutive Sequence](01-hash-map.ipynb)
+- [x] [LC 217 · Contains Duplicate](01-hash-map.ipynb)
+- [x] [LC 242 · Valid Anagram](01-hash-map.ipynb)
+- [x] [LC 347 · Top K Frequent Elements](01-hash-map.ipynb)
+- [x] [LC 819 · Most Common Word](01-hash-map.ipynb)
 
 **Common mistakes:**
 - Using `[]` (list) instead of `{}` (dict) or `set()`, turning O(1) lookups into O(n) scans
@@ -47,7 +47,7 @@ for i, x in enumerate(nums):
 
 ---
 
-**Code + tests:** [`0001_two_sum.py`](0001_two_sum.py)
+**Code + tests:** [`01-hash-map.ipynb`](01-hash-map.ipynb)
 
 ---
 
@@ -65,7 +65,7 @@ for i, x in enumerate(nums):
 
 ---
 
-**Code + tests:** [`0049_group_anagrams.py`](0049_group_anagrams.py)
+**Code + tests:** [`01-hash-map.ipynb`](01-hash-map.ipynb)
 
 ---
 
@@ -83,7 +83,7 @@ for i, x in enumerate(nums):
 
 ---
 
-**Code + tests:** [`0128_longest_consecutive_sequence.py`](0128_longest_consecutive_sequence.py)
+**Code + tests:** [`01-hash-map.ipynb`](01-hash-map.ipynb)
 
 ---
 
@@ -101,7 +101,7 @@ for i, x in enumerate(nums):
 
 ---
 
-**Code + tests:** [`0217_contains_duplicate.py`](0217_contains_duplicate.py)
+**Code + tests:** [`01-hash-map.ipynb`](01-hash-map.ipynb)
 
 ---
 
@@ -119,7 +119,7 @@ for i, x in enumerate(nums):
 
 ---
 
-**Code + tests:** [`0242_valid_anagram.py`](0242_valid_anagram.py)
+**Code + tests:** [`01-hash-map.ipynb`](01-hash-map.ipynb)
 
 ---
 
@@ -138,7 +138,7 @@ for i, x in enumerate(nums):
 
 ---
 
-**Code + tests:** [`0347_top_k_frequent_elements.py`](0347_top_k_frequent_elements.py)
+**Code + tests:** [`01-hash-map.ipynb`](01-hash-map.ipynb)
 
 ---
 
@@ -156,4 +156,4 @@ for i, x in enumerate(nums):
 
 ---
 
-**Code + tests:** [`0819_most_common_word.py`](0819_most_common_word.py)
+**Code + tests:** [`01-hash-map.ipynb`](01-hash-map.ipynb)

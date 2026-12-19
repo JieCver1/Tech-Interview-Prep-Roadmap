@@ -21,10 +21,10 @@ return True
 
 **Typical Complexity:** `O(n)` time, `O(1)` space
 
-[All patterns](../README.md)
+[All patterns](../README.md) · [Open notebook](02-two-pointers.ipynb)
 
 **Problems:**
-- [x] [LC 125 · Valid Palindrome](0125_valid_palindrome.py)
+- [x] [LC 125 · Valid Palindrome](02-two-pointers.ipynb)
 - [ ] LC 167 · Two Sum II - Input Array Is Sorted *(practice, no solution yet)*
 - [ ] LC 15 · 3Sum *(practice, no solution yet)*
 - [ ] LC 11 · Container With Most Water *(practice, no solution yet)*
@@ -49,4 +49,4 @@ return True
 
 ---
 
-**Code + tests:** [`0125_valid_palindrome.py`](0125_valid_palindrome.py)
+**Code + tests:** [`02-two-pointers.ipynb`](02-two-pointers.ipynb)

@@ -20,11 +20,11 @@ return not stack
 
 **Typical Complexity:** `O(n)` time (`O(1)` per push/pop), `O(n)` space
 
-[All patterns](../README.md)
+[All patterns](../README.md) · [Open notebook](05-stack.ipynb)
 
 **Problems:**
-- [x] [LC 20 · Valid Parentheses](0020_valid_parentheses.py)
-- [x] [LC 155 · Min Stack](0155_min_stack.py)
+- [x] [LC 20 · Valid Parentheses](05-stack.ipynb)
+- [x] [LC 155 · Min Stack](05-stack.ipynb)
 - [ ] LC 150 · Evaluate Reverse Polish Notation *(practice, no solution yet)*
 - [ ] LC 739 · Daily Temperatures *(practice, no solution yet)*
 
@@ -48,7 +48,7 @@ return not stack
 
 ---
 
-**Code + tests:** [`0020_valid_parentheses.py`](0020_valid_parentheses.py)
+**Code + tests:** [`05-stack.ipynb`](05-stack.ipynb)
 
 ---
 
@@ -65,4 +65,4 @@ return not stack
 
 ---
 
-**Code + tests:** [`0155_min_stack.py`](0155_min_stack.py)
+**Code + tests:** [`05-stack.ipynb`](05-stack.ipynb)

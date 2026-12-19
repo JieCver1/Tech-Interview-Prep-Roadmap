@@ -1,13 +1,35 @@
 """
-Regenerate coding/leetcode-notes/README.md from all problem folders.
+Regenerate coding/leetcode-notes/README.md from all pattern folders & notebooks.
 Run: python scripts/build_index.py
 """
+import json
 import pathlib
 import re
 
 REPO_ROOT = pathlib.Path(__file__).resolve().parents[1]
 matches = list(REPO_ROOT.rglob("01-*"))
 CODING_ROOT = matches[0].parent if matches else (REPO_ROOT / "coding" / "leetcode-notes")
+
+HEADER_MD = re.compile(r"^#{1,3}\s+LC\s+(\d+)\s*[·-]\s*(.+?)\s*[·-]\s*(Easy|Medium|Hard)\b", re.M)
+HEADER_PY = re.compile(r"LC\s+(\d+)\s*[·-]\s*(.+?)\s*[·-]\s*(Easy|Medium|Hard)\b")
+
+
+def extract_from_notebook(nb_path: pathlib.Path) -> list[dict]:
+    nb = json.loads(nb_path.read_text(encoding="utf-8"))
+    found = []
+    for cell in nb.get("cells", []):
+        if cell.get("cell_type") != "markdown":
+            continue
+        text = "".join(cell.get("source", []))
+        m = HEADER_MD.search(text)
+        if m:
+            found.append({
+                "lc": int(m.group(1)),
+                "title": m.group(2).strip(),
+                "difficulty": m.group(3).strip(),
+                "filename": nb_path.name,
+            })
+    return found
 
 
 def main() -> None:
@@ -18,15 +40,22 @@ def main() -> None:
             continue
         first_line = readme.read_text(encoding="utf-8").splitlines()[0].lstrip("# ")
         title = first_line.split(" · ", 1)[1] if " · " in first_line else first_line
-        files = sorted(folder.glob("[0-9]*.py"))
-        patterns.append((folder.name, title, len(files)))
 
-        for f in files:
+        folder_rows = []
+        notebooks = sorted(folder.glob("*.ipynb"))
+        for nb_path in notebooks:
+            for item in extract_from_notebook(nb_path):
+                item["folder"] = folder.name
+                item["pattern_title"] = title
+                folder_rows.append(item)
+
+        # Fallback: also support any standalone [0-9]*.py files if present
+        for f in sorted(folder.glob("[0-9]*.py")):
             content = f.read_text(encoding="utf-8")
-            m = re.search(r"LC (\d+)\s*[·-]\s*(.+?)\s*[·-]\s*(Easy|Medium|Hard)", content)
+            m = HEADER_PY.search(content)
             if not m:
                 raise ValueError(f"Missing or malformed LC header in {f}")
-            rows.append({
+            folder_rows.append({
                 "lc": int(m.group(1)),
                 "title": m.group(2).strip(),
                 "difficulty": m.group(3).strip(),
@@ -34,6 +63,10 @@ def main() -> None:
                 "pattern_title": title,
                 "filename": f.name,
             })
+
+        nb_link = f"[{notebooks[0].name}]({folder.name}/{notebooks[0].name})" if notebooks else "—"
+        patterns.append((folder.name, title, nb_link, len(folder_rows)))
+        rows.extend(folder_rows)
 
     easy = sum(r["difficulty"] == "Easy" for r in rows)
     med = sum(r["difficulty"] == "Medium" for r in rows)
@@ -48,15 +81,15 @@ def main() -> None:
         "",
         "## Patterns (learn in this order)",
         "",
-        "| # | Pattern | Problems |",
-        "|---|---|---|",
+        "| # | Pattern | Notebook | Problems |",
+        "|---|---|---|---|",
     ]
-    out += [f"| {n[:2]} | [{t}]({n}/README.md) | {c} |" for n, t, c in patterns]
+    out += [f"| {n[:2]} | [{t}]({n}/README.md) | {nb} | {c} |" for n, t, nb, c in patterns]
     out += [
         "",
         "## All problems",
         "",
-        "| LC | Problem | Difficulty | Pattern | Code |",
+        "| LC | Problem | Difficulty | Pattern | Notebook |",
         "|---|---|---|---|---|",
     ]
     for r in sorted(rows, key=lambda x: x["lc"]):

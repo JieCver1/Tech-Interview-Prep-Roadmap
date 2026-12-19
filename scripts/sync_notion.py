@@ -1,7 +1,9 @@
 """
-Sync the LeetCode problem files in this repo to the Notion "LeetCode Training Tracker".
+Sync the LeetCode problems in this repo to the Notion "LeetCode Training Tracker".
 
-For every coding/leetcode-notes/<NN-pattern>/<NNNN_title>.py it upserts one Notion row, matched by "LC #":
+Scans every per-pattern notebook `coding/leetcode-notes/<NN-pattern>/*.ipynb` (plus any
+legacy `<NNNN_title>.py` files if present) and upserts one Notion row per problem,
+matched by "LC #":
   - repo-owned columns are overwritten: Problem, LC #, Difficulty, Pattern, Link, GitHub Code, Optimal Logic
   - Status "To do" -> "Done" (Retry / Solved / Done are left as you set them)
   - Date done is filled with today only if it is empty
@@ -40,14 +42,19 @@ PATTERN_MAP = {
     "11-graphs": "Graphs",
     "12-design": "Matrix & Design",
     "13-strings": "Strings & Regex",
+    "14-dynamic-prog": "Dynamic Programming",
     "14-dynamic-programming": "Dynamic Programming",
     "15-sql": "SQL",
 }
 
-HEADER = re.compile(r"LC (\d+)\s*[·-]\s*(.+?)\s*[·-]\s*(Easy|Medium|Hard)\b")
+HEADER_MD = re.compile(r"^#{1,3}\s+LC\s+(\d+)\s*[·-]\s*(.+?)\s*[·-]\s*(Easy|Medium|Hard)\b", re.M)
+HEADER_PY = re.compile(r"LC\s+(\d+)\s*[·-]\s*(.+?)\s*[·-]\s*(Easy|Medium|Hard)\b")
 LINK = re.compile(r"https://leetcode\.com/problems/[\w-]+/?")
-KEY_LOGIC = re.compile(r"Key logic:\s*\n(.+?)(?=\n\s*\n|\"\"\")", re.S)            # the whole section
-OPTIMAL = re.compile(r"^\s*[-*]\s*Optimal[^:\n]*:\s*(.+?)(?=\n\s*[-*]\s|\Z)", re.S | re.M)  # its "- Optimal…" bullet
+KEY_LOGIC = re.compile(
+    r"(?:\*\*Key logic:\*\*|###\s*Key logic|Key logic:)\s*\n(.+?)(?=\n\s*\n\*\*|\n\s*\n|\n###|\"\"\"|\Z)",
+    re.S,
+)
+OPTIMAL = re.compile(r"^\s*[-*]\s*Optimal[^:\n]*:\s*(.+?)(?=\n\s*[-*]\s|\Z)", re.S | re.M)
 
 
 def optimal_logic(text: str) -> str:
@@ -61,18 +68,51 @@ def optimal_logic(text: str) -> str:
 
 def scan_repo() -> list[dict]:
     items = []
+    seen_lc: set[int] = set()
+
     for folder in sorted(p for p in CODING_ROOT.iterdir() if p.is_dir() and p.name[:2].isdigit()):
         pattern = PATTERN_MAP.get(folder.name) or folder.name[3:].replace("-", " ").title()
+
+        # 1. Scan per-pattern Jupyter notebooks
+        for nb_path in sorted(folder.glob("*.ipynb")):
+            nb = json.loads(nb_path.read_text(encoding="utf-8"))
+            rel = urllib.parse.quote(nb_path.relative_to(REPO_ROOT).as_posix())
+            github_url = f"https://github.com/{REPO}/blob/{BRANCH}/{rel}"
+
+            for cell in nb.get("cells", []):
+                if cell.get("cell_type") != "markdown":
+                    continue
+                text = "".join(cell.get("source", []))
+                m = HEADER_MD.search(text)
+                if not m:
+                    continue
+                lc = int(m.group(1))
+                seen_lc.add(lc)
+                link = LINK.search(text)
+                items.append({
+                    "lc": lc,
+                    "title": m.group(2).strip(),
+                    "difficulty": m.group(3),
+                    "pattern": pattern,
+                    "link": link.group(0) if link else None,
+                    "github": github_url,
+                    "optimal": optimal_logic(text),
+                })
+
+        # 2. Fallback: legacy [0-9]*.py files if any still exist
         for f in sorted(folder.glob("[0-9]*.py")):
             text = f.read_text(encoding="utf-8")
-            m = HEADER.search(text)
+            m = HEADER_PY.search(text)
             if not m:
                 print(f"  skip (no 'LC n - Title - Difficulty' header): {f.relative_to(REPO_ROOT)}")
+                continue
+            lc = int(m.group(1))
+            if lc in seen_lc:
                 continue
             link = LINK.search(text)
             rel = urllib.parse.quote(f.relative_to(REPO_ROOT).as_posix())
             items.append({
-                "lc": int(m.group(1)),
+                "lc": lc,
                 "title": m.group(2).strip(),
                 "difficulty": m.group(3),
                 "pattern": pattern,
@@ -80,6 +120,7 @@ def scan_repo() -> list[dict]:
                 "github": f"https://github.com/{REPO}/blob/{BRANCH}/{rel}",
                 "optimal": optimal_logic(text),
             })
+
     return sorted(items, key=lambda x: x["lc"])
 
 
@@ -132,7 +173,7 @@ def main() -> None:
     problems = scan_repo()
     if "--dry-run" in sys.argv:
         for p in problems:
-            print(f"LC {p['lc']:>4} | {p['difficulty']:<6} | {p['pattern']:<16} | {p['title']}"
+            print(f"LC {p['lc']:>4} | {p['difficulty']:<6} | {p['pattern']:<19} | {p['title']}"
                   f" | optimal: {'yes' if p['optimal'] else 'MISSING'}")
         print(f"{len(problems)} problems found (dry run, nothing sent).")
         return

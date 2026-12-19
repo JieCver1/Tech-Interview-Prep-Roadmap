@@ -22,10 +22,10 @@ for i in range(n - 1, -1, -1):
 
 **Typical Complexity:** `O(n)` time, `O(1)` extra space (or `O(n)` for range-query prefix array)
 
-[All patterns](../README.md)
+[All patterns](../README.md) · [Open notebook](04-prefix-sum.ipynb)
 
 **Problems:**
-- [x] [LC 238 · Product of Array Except Self](0238_product_of_array_except_self.py)
+- [x] [LC 238 · Product of Array Except Self](04-prefix-sum.ipynb)
 - [ ] LC 560 · Subarray Sum Equals K *(practice, no solution yet)*
 - [ ] LC 303 · Range Sum Query - Immutable *(practice, no solution yet)*
 
@@ -49,4 +49,4 @@ for i in range(n - 1, -1, -1):
 
 ---
 
-**Code + tests:** [`0238_product_of_array_except_self.py`](0238_product_of_array_except_self.py)
+**Code + tests:** [`04-prefix-sum.ipynb`](04-prefix-sum.ipynb)

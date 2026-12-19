@@ -11,9 +11,9 @@ for row in matrix:
     row.reverse()
 ```
 **Typical Complexity:**  O(n²) time, O(1) space (for in-place square grid rotation)
-[All patterns](../README.md)
+[All patterns](../README.md) · [Open notebook](12-design.ipynb)
 **Problems:**
-*  [x] [LC 48 · Rotate Image](0048_rotate_image.py) —  *transpose (`j > i`) then reverse each row for O(1)-space 90° clockwise rotation*
+*  [x] [LC 48 · Rotate Image](12-design.ipynb) —  *transpose (`j > i`) then reverse each row for O(1)-space 90° clockwise rotation*
 *  [ ] LC 54 · Spiral Matrix  *(practice, no solution yet)*
 *  [ ] LC 73 · Set Matrix Zeroes  *(practice, no solution yet)*
 *  [ ] LC 146 · LRU Cache  *(practice, no solution yet)*
@@ -37,4 +37,4 @@ for row in matrix:
 
 --------------------------------------------------------------------------------
 
-**Code + tests:**  [0048_rotate_image.py](0048_rotate_image.py)
+**Code + tests:**  [`12-design.ipynb`](12-design.ipynb)
