@@ -52,6 +52,25 @@ PATTERN_MAP = {
     "15-sql": "SQL",
 }
 
+WEEK_MAP = {
+    "01-hash-map": "Week 1",
+    "02-two-pointers": "Week 1",
+    "03-sliding-window": "Week 1",
+    "04-prefix-sum": "Week 1",
+    "05-stack": "Week 1",
+    "06-linked-list": "Week 2",
+    "07-intervals": "Week 2",
+    "08-binary-search": "Week 2",
+    "09-heap": "Week 2",
+    "10-trees": "Week 2",
+    "11-graphs": "Week 3",
+    "12-design": "Week 3",
+    "13-strings": "Week 3",
+    "14-dynamic-prog": "Week 3",
+    "14-dynamic-programming": "Week 3",
+    "15-sql": "Week 3",
+}
+
 STATUS_MAP = {
     "done": "Done",
     "retry": "Retry",
@@ -96,6 +115,7 @@ def scan_repo() -> list[dict]:
 
     for folder in sorted(p for p in CODING_ROOT.iterdir() if p.is_dir() and p.name[:2].isdigit()):
         pattern = PATTERN_MAP.get(folder.name) or folder.name[3:].replace("-", " ").title()
+        default_week = WEEK_MAP.get(folder.name)
 
         # 1. Scan per-pattern Jupyter notebooks
         for nb_path in sorted(folder.glob("*.ipynb")):
@@ -119,6 +139,7 @@ def scan_repo() -> list[dict]:
                     "difficulty": m.group(3),
                     "status": parse_status(text),
                     "pattern": pattern,
+                    "week": default_week,
                     "link": link.group(0) if link else None,
                     "github": github_url,
                     "optimal": optimal_logic(text),
@@ -142,6 +163,7 @@ def scan_repo() -> list[dict]:
                 "difficulty": m.group(3),
                 "status": parse_status(text),
                 "pattern": pattern,
+                "week": default_week,
                 "link": link.group(0) if link else None,
                 "github": f"https://github.com/{REPO}/blob/{BRANCH}/{rel}",
                 "optimal": optimal_logic(text),
@@ -265,6 +287,8 @@ def main() -> None:
             props["Status"] = {"status": {"name": "Done"}}
         if not ((page or {}).get("properties", {}).get("Date done", {}).get("date")):
             props["Date done"] = {"date": {"start": today}}
+        if p.get("week") and not ((page or {}).get("properties", {}).get("Week", {}).get("select")):
+            props["Week"] = {"select": {"name": p["week"]}}
         if page:
             notion("PATCH", f"/pages/{page['id']}", {"properties": props})
             updated += 1

@@ -30,6 +30,23 @@ STATUS_BADGE = {
     "Solved": "☑️ Solved",
 }
 
+WEEK_MAP = {
+    "01-hash-map": "Week 1",
+    "02-two-pointers": "Week 1",
+    "03-sliding-window": "Week 1",
+    "04-prefix-sum": "Week 1",
+    "05-stack": "Week 1",
+    "06-linked-list": "Week 2",
+    "07-intervals": "Week 2",
+    "08-binary-search": "Week 2",
+    "09-heap": "Week 2",
+    "10-trees": "Week 2",
+    "11-graphs": "Week 3",
+    "12-design": "Week 3",
+    "13-strings": "Week 3",
+    "14-dynamic-prog": "Week 3",
+}
+
 
 def parse_status(text: str) -> str:
     m = STATUS_RE.search(text)
@@ -92,7 +109,8 @@ def main() -> None:
             })
 
         nb_link = f"[{notebooks[0].name}]({folder.name}/{notebooks[0].name})" if notebooks else "—"
-        patterns.append((folder.name, title, nb_link, len(folder_rows)))
+        week = WEEK_MAP.get(folder.name, "—")
+        patterns.append((folder.name, week, title, nb_link, len(folder_rows)))
         rows.extend(folder_rows)
 
     easy = sum(r["difficulty"] == "Easy" for r in rows)
@@ -112,10 +130,10 @@ def main() -> None:
         "",
         "## Patterns (learn in this order)",
         "",
-        "| # | Pattern | Notebook | Problems |",
-        "|---|---|---|---|",
+        "| # | Week | Pattern | Notebook | Problems |",
+        "|---|---|---|---|---|",
     ]
-    out += [f"| {n[:2]} | [{t}]({n}/README.md) | {nb} | {c} |" for n, t, nb, c in patterns]
+    out += [f"| {n[:2]} | {w} | [{t}]({n}/README.md) | {nb} | {c} |" for n, w, t, nb, c in patterns]
     out += [
         "",
         "## All problems",

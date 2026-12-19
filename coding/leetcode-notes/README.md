@@ -6,22 +6,22 @@
 
 ## Patterns (learn in this order)
 
-| # | Pattern | Notebook | Problems |
-|---|---|---|---|
-| 01 | [Hash Map](01-hash-map/README.md) | [01-hash-map.ipynb](01-hash-map/01-hash-map.ipynb) | 8 |
-| 02 | [Two Pointers](02-two-pointers/README.md) | [02-two-pointers.ipynb](02-two-pointers/02-two-pointers.ipynb) | 1 |
-| 03 | [Sliding Window](03-sliding-window/README.md) | [03-sliding-window.ipynb](03-sliding-window/03-sliding-window.ipynb) | 2 |
-| 04 | [Prefix Sum (Prefix & Suffix)](04-prefix-sum/README.md) | [04-prefix-sum.ipynb](04-prefix-sum/04-prefix-sum.ipynb) | 1 |
-| 05 | [Stack](05-stack/README.md) | [05-stack.ipynb](05-stack/05-stack.ipynb) | 2 |
-| 06 | [Linked List](06-linked-list/README.md) | [06-linked-list.ipynb](06-linked-list/06-linked-list.ipynb) | 0 |
-| 07 | [Intervals](07-intervals/README.md) | [07-intervals.ipynb](07-intervals/07-intervals.ipynb) | 1 |
-| 08 | [Binary Search](08-binary-search/README.md) | [08-binary-search.ipynb](08-binary-search/08-binary-search.ipynb) | 0 |
-| 09 | [Heap](09-heap/README.md) | [09-heap.ipynb](09-heap/09-heap.ipynb) | 0 |
-| 10 | [Trees](10-trees/README.md) | [10-trees.ipynb](10-trees/10-trees.ipynb) | 0 |
-| 11 | [Graphs](11-graphs/README.md) | [11-graphs.ipynb](11-graphs/11-graphs.ipynb) | 0 |
-| 12 | [Design](12-design/README.md) | [12-design.ipynb](12-design/12-design.ipynb) | 1 |
-| 13 | [Strings & Parsing](13-strings/README.md) | [13-strings.ipynb](13-strings/13-strings.ipynb) | 2 |
-| 14 | [Dynamic Programming](14-dynamic-prog/README.md) | [14-dynamic-prog.ipynb](14-dynamic-prog/14-dynamic-prog.ipynb) | 1 |
+| # | Week | Pattern | Notebook | Problems |
+|---|---|---|---|---|
+| 01 | Week 1 | [Hash Map](01-hash-map/README.md) | [01-hash-map.ipynb](01-hash-map/01-hash-map.ipynb) | 8 |
+| 02 | Week 1 | [Two Pointers](02-two-pointers/README.md) | [02-two-pointers.ipynb](02-two-pointers/02-two-pointers.ipynb) | 1 |
+| 03 | Week 1 | [Sliding Window](03-sliding-window/README.md) | [03-sliding-window.ipynb](03-sliding-window/03-sliding-window.ipynb) | 2 |
+| 04 | Week 1 | [Prefix Sum (Prefix & Suffix)](04-prefix-sum/README.md) | [04-prefix-sum.ipynb](04-prefix-sum/04-prefix-sum.ipynb) | 1 |
+| 05 | Week 1 | [Stack](05-stack/README.md) | [05-stack.ipynb](05-stack/05-stack.ipynb) | 2 |
+| 06 | Week 2 | [Linked List](06-linked-list/README.md) | [06-linked-list.ipynb](06-linked-list/06-linked-list.ipynb) | 0 |
+| 07 | Week 2 | [Intervals](07-intervals/README.md) | [07-intervals.ipynb](07-intervals/07-intervals.ipynb) | 1 |
+| 08 | Week 2 | [Binary Search](08-binary-search/README.md) | [08-binary-search.ipynb](08-binary-search/08-binary-search.ipynb) | 0 |
+| 09 | Week 2 | [Heap](09-heap/README.md) | [09-heap.ipynb](09-heap/09-heap.ipynb) | 0 |
+| 10 | Week 2 | [Trees](10-trees/README.md) | [10-trees.ipynb](10-trees/10-trees.ipynb) | 0 |
+| 11 | Week 3 | [Graphs](11-graphs/README.md) | [11-graphs.ipynb](11-graphs/11-graphs.ipynb) | 0 |
+| 12 | Week 3 | [Design](12-design/README.md) | [12-design.ipynb](12-design/12-design.ipynb) | 1 |
+| 13 | Week 3 | [Strings & Parsing](13-strings/README.md) | [13-strings.ipynb](13-strings/13-strings.ipynb) | 2 |
+| 14 | Week 3 | [Dynamic Programming](14-dynamic-prog/README.md) | [14-dynamic-prog.ipynb](14-dynamic-prog/14-dynamic-prog.ipynb) | 1 |
 
 ## All problems
 
