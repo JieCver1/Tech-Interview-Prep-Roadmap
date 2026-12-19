@@ -1,9 +1,9 @@
 # Connect your fork to a Notion tracker
 
-Every time you push a solved problem, a GitHub Action adds or updates it in your Notion database automatically. Setup takes about 10 minutes and is done once.
+Every time you push a solved problem in a pattern notebook, a GitHub Action adds or updates it in your Notion database automatically. Setup takes about 10 minutes and is done once.
 
 ```
-you push coding/leetcode-notes/**.py ──► GitHub Action ──► scripts/sync_notion.py ──► your Notion tracker
+you push coding/leetcode-notes/**/*.ipynb ──► GitHub Action ──► scripts/sync_notion.py ──► your Notion tracker
 ```
 
 ## 1. Fork the repo
@@ -28,12 +28,12 @@ It already has every column below, plus extra views (calendar by planned date, b
 | `Difficulty` | Select | sync: Easy / Medium / Hard |
 | `Pattern` | Select | sync: from the folder name, e.g. `01-hash-map` → Hash Map |
 | `Link` | URL | sync: LeetCode problem page |
-| `GitHub Code` | URL | sync: your solution file |
-| `Optimal Logic` | Text | sync: the "Optimal" line of the docstring's Key logic |
-| `Status` | Status | sync sets **Done** when it is **To do**; it never overwrites other values |
+| `GitHub Code` | URL | sync: the pattern `.ipynb` notebook on GitHub |
+| `Optimal Logic` | Text | sync: the "Optimal" bullet of the problem cell's **Key logic** section |
+| `Status` | Status | sync: reads `- **Status:** Done \| Retry \| To do` from the notebook (`Redo` maps to `Retry`); if omitted, sets **Done** when Notion is **To do** |
 | `Date done` | Date | sync fills today's date only if empty |
 
-For both options: select options are created automatically the first time a value appears. For `Status`, keep Notion's default **To do** option and add a **Done** option; add more (e.g. *Retry*) if you like.
+For both options: select options are created automatically the first time a value appears. For `Status`, keep Notion's **To do**, **Retry**, and **Done** options.
 
 Add any personal columns you want (Confidence, Mistake log, Time taken, Week…). The sync never touches columns it doesn't know.
 
@@ -76,28 +76,36 @@ Use **Secrets** (not Variables), and type both names exactly in capitals.
 A successful log ends with:
 
 ```
-  updated LC 1 Two Sum
-  created LC 49 Group Anagrams
+  updated LC 1 Two Sum [Done]
+  created LC 49 Group Anagrams [Done]
 Notion synced: 1 updated, 1 created.
 ```
 
 ## Adding problems so they sync
 
-Copy [`templates/problem_template.py`](../templates/problem_template.py) into a pattern folder, e.g. `coding/leetcode-notes/03-sliding-window/0424_longest_repeating_character_replacement.py`. The sync reads the docstring header:
+Open the pattern notebook (e.g., `coding/leetcode-notes/03-sliding-window/03-sliding-window.ipynb`) and add a **Markdown cell** followed by a **Code cell**. The sync reads the Markdown cell:
 
-```python
-"""
-LC 424 - Longest Repeating Character Replacement - Medium
-https://leetcode.com/problems/longest-repeating-character-replacement/
-...
-Key logic:
+```markdown
+## LC 424 · Longest Repeating Character Replacement · Medium
+
+- **Link:** https://leetcode.com/problems/longest-repeating-character-replacement/
+- **Status:** Retry
+- **Pattern:** sliding window
+- **Complexity:** O(n) time, O(1) space
+
+**Key logic:**
 - Optimal (Sliding Window): <this line goes to "Optimal Logic">
-"""
 ```
 
-Check what will be sent, without a token: `python scripts/sync_notion.py --dry-run`
+- **Status values:** `Done`, `Retry` (alias: `Redo`), `To do`, `Solved`.
+- **Preview locally (no token needed):** `python scripts/sync_notion.py --dry-run`
+- **Pull live statuses from Notion into your notebooks:**
+  ```bash
+  python scripts/sync_notion.py --pull-status
+  python scripts/build_index.py
+  ```
 
-New pattern folders get a Pattern name automatically (`14-dynamic-programming` → *Dynamic Programming*). To choose the exact name, add it to `PATTERN_MAP` in `scripts/sync_notion.py`.
+New pattern folders get a Pattern name automatically (`14-dynamic-prog` → *Dynamic Programming*). To choose the exact name, add it to `PATTERN_MAP` in `scripts/sync_notion.py`.
 
 ## Troubleshooting
 
@@ -108,5 +116,5 @@ New pattern folders get a Pattern name automatically (`14-dynamic-programming` �
 | `Notion API 404 … object_not_found` | Tracker not shared with the integration (step 4), or wrong `NOTION_DATABASE_ID` |
 | `Notion API 400 … is not a property that exists` | A property name doesn't match step 2 (check spelling and capitals) |
 | `Notion API 400 … expected to be …` | A property has the wrong type, e.g. `LC #` must be Number |
-| `skip (no 'LC n - Title - Difficulty' header)` | Fix the first docstring line of that file |
+| Problem not showing up in `--dry-run` | Make sure the Markdown cell starts with `## LC <number> · <Title> · <Easy\|Medium\|Hard>` |
 | Action never runs | Enable workflows in the Actions tab (step 1); only pushes to `main` touching `coding/leetcode-notes/` trigger it |

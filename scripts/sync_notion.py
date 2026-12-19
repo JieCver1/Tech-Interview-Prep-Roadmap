@@ -1,16 +1,21 @@
 """
-Sync the LeetCode problems in this repo to the Notion "LeetCode Training Tracker".
+Sync the LeetCode problems in this repo with the Notion "LeetCode Training Tracker".
 
 Scans every per-pattern notebook `coding/leetcode-notes/<NN-pattern>/*.ipynb` (plus any
 legacy `<NNNN_title>.py` files if present) and upserts one Notion row per problem,
 matched by "LC #":
   - repo-owned columns are overwritten: Problem, LC #, Difficulty, Pattern, Link, GitHub Code, Optimal Logic
-  - Status "To do" -> "Done" (Retry / Solved / Done are left as you set them)
+  - Status is synced with Notion (`Done`, `Retry` [alias: `Redo`], `To do`, `Solved`):
+      * if the notebook problem cell has `- **Status:** <value>`, push that status to Notion
+      * otherwise, Notion Status "To do" -> "Done" (Retry / Solved / Done left as set)
   - Date done is filled with today only if it is empty
   - your manual columns (Confidence, Mistake log, Time taken, Week, Planned) are never touched
 
 Env: NOTION_TOKEN, NOTION_DATABASE_ID, optional GITHUB_REPOSITORY / GITHUB_REF_NAME (set by GitHub Actions).
-Usage: python scripts/sync_notion.py [--dry-run]     (dry run needs no token)
+Usage:
+  python scripts/sync_notion.py                 # push repo -> Notion
+  python scripts/sync_notion.py --dry-run       # preview what would be synced (needs no token)
+  python scripts/sync_notion.py --pull-status   # pull Notion Status -> notebooks
 Zero dependencies.
 """
 import datetime
@@ -47,14 +52,33 @@ PATTERN_MAP = {
     "15-sql": "SQL",
 }
 
+STATUS_MAP = {
+    "done": "Done",
+    "retry": "Retry",
+    "redo": "Retry",
+    "to do": "To do",
+    "todo": "To do",
+    "solved": "Solved",
+}
+
 HEADER_MD = re.compile(r"^#{1,3}\s+LC\s+(\d+)\s*[·-]\s*(.+?)\s*[·-]\s*(Easy|Medium|Hard)\b", re.M)
 HEADER_PY = re.compile(r"LC\s+(\d+)\s*[·-]\s*(.+?)\s*[·-]\s*(Easy|Medium|Hard)\b")
 LINK = re.compile(r"https://leetcode\.com/problems/[\w-]+/?")
+STATUS_RE = re.compile(r"^(?:[-*]\s*)?(?:\*\*Status:\*\*|Status:)\s*([^\n]+)", re.M | re.I)
+STATUS_LINE = re.compile(r"^- \*\*Status:\*\*.*$", re.M)
 KEY_LOGIC = re.compile(
     r"(?:\*\*Key logic:\*\*|###\s*Key logic|Key logic:)\s*\n(.+?)(?=\n\s*\n\*\*|\n\s*\n|\n###|\"\"\"|\Z)",
     re.S,
 )
 OPTIMAL = re.compile(r"^\s*[-*]\s*Optimal[^:\n]*:\s*(.+?)(?=\n\s*[-*]\s|\Z)", re.S | re.M)
+
+
+def parse_status(text: str) -> str | None:
+    m = STATUS_RE.search(text)
+    if not m:
+        return None
+    raw = re.sub(r"[^a-zA-Z ]+", "", m.group(1)).strip().lower()
+    return STATUS_MAP.get(raw)
 
 
 def optimal_logic(text: str) -> str:
@@ -93,6 +117,7 @@ def scan_repo() -> list[dict]:
                     "lc": lc,
                     "title": m.group(2).strip(),
                     "difficulty": m.group(3),
+                    "status": parse_status(text),
                     "pattern": pattern,
                     "link": link.group(0) if link else None,
                     "github": github_url,
@@ -115,6 +140,7 @@ def scan_repo() -> list[dict]:
                 "lc": lc,
                 "title": m.group(2).strip(),
                 "difficulty": m.group(3),
+                "status": parse_status(text),
                 "pattern": pattern,
                 "link": link.group(0) if link else None,
                 "github": f"https://github.com/{REPO}/blob/{BRANCH}/{rel}",
@@ -169,11 +195,58 @@ def properties(p: dict) -> dict:
     return props
 
 
+def pull_status_from_notion(db_id: str) -> None:
+    """Update `- **Status:**` in all pattern notebooks to match live Notion statuses."""
+    rows = existing_rows(db_id)
+    updated = 0
+    for nb_path in sorted(CODING_ROOT.glob("[0-9]*/*.ipynb")):
+        nb = json.loads(nb_path.read_text(encoding="utf-8"))
+        changed = False
+        for cell in nb.get("cells", []):
+            if cell.get("cell_type") != "markdown":
+                continue
+            text = "".join(cell.get("source", []))
+            m = HEADER_MD.search(text)
+            if not m:
+                continue
+            lc = int(m.group(1))
+            page = rows.get(lc)
+            if not page:
+                continue
+            notion_status = ((page.get("properties", {}).get("Status", {}).get("status") or {}).get("name"))
+            if not notion_status:
+                continue
+            if STATUS_LINE.search(text):
+                new_text = STATUS_LINE.sub(f"- **Status:** {notion_status}", text, count=1)
+            else:
+                lines = text.replace("\r\n", "\n").splitlines()
+                insert_at = 2
+                for i, line in enumerate(lines[:6]):
+                    if line.startswith("- **Link:**"):
+                        insert_at = i + 1
+                        break
+                lines.insert(insert_at, f"- **Status:** {notion_status}")
+                new_text = "\n".join(lines)
+            if new_text != text:
+                lines = new_text.replace("\r\n", "\n").rstrip("\n").split("\n")
+                cell["source"] = [l + "\n" for l in lines[:-1]] + [lines[-1]]
+                changed = True
+                updated += 1
+        if changed:
+            nb_path.write_text(json.dumps(nb, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    print(f"Pulled Notion status into notebooks: {updated} problem(s) updated.")
+
+
 def main() -> None:
+    if "--pull-status" in sys.argv:
+        pull_status_from_notion(os.environ["NOTION_DATABASE_ID"])
+        return
+
     problems = scan_repo()
     if "--dry-run" in sys.argv:
         for p in problems:
-            print(f"LC {p['lc']:>4} | {p['difficulty']:<6} | {p['pattern']:<19} | {p['title']}"
+            st = p["status"] or "(keep)"
+            print(f"LC {p['lc']:>4} | {p['difficulty']:<6} | {st:<6} | {p['pattern']:<19} | {p['title']}"
                   f" | optimal: {'yes' if p['optimal'] else 'MISSING'}")
         print(f"{len(problems)} problems found (dry run, nothing sent).")
         return
@@ -185,8 +258,10 @@ def main() -> None:
     for p in problems:
         props = properties(p)
         page = rows.get(p["lc"])
-        status = ((page or {}).get("properties", {}).get("Status", {}).get("status") or {}).get("name")
-        if status in (None, "To do"):
+        notion_status = ((page or {}).get("properties", {}).get("Status", {}).get("status") or {}).get("name")
+        if p["status"]:
+            props["Status"] = {"status": {"name": p["status"]}}
+        elif notion_status in (None, "To do"):
             props["Status"] = {"status": {"name": "Done"}}
         if not ((page or {}).get("properties", {}).get("Date done", {}).get("date")):
             props["Date done"] = {"date": {"start": today}}
@@ -196,7 +271,7 @@ def main() -> None:
         else:
             notion("POST", "/pages", {"parent": {"database_id": db_id}, "properties": props})
             created += 1
-        print(f"  {'updated' if page else 'created'} LC {p['lc']} {p['title']}")
+        print(f"  {'updated' if page else 'created'} LC {p['lc']} {p['title']} [{p['status'] or notion_status or 'Done'}]")
     print(f"Notion synced: {updated} updated, {created} created.")
 
 
