@@ -22,6 +22,7 @@ for i, x in enumerate(nums):
 - [x] [LC 217 · Contains Duplicate](01-hash-map.ipynb)
 - [x] [LC 242 · Valid Anagram](01-hash-map.ipynb)
 - [x] [LC 347 · Top K Frequent Elements](01-hash-map.ipynb)
+- [x] [LC 383 · Ransom Note](01-hash-map.ipynb)
 - [x] [LC 819 · Most Common Word](01-hash-map.ipynb)
 
 **Common mistakes:**
