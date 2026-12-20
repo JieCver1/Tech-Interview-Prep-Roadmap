@@ -40,11 +40,14 @@ WEEK_MAP = {
     "07-intervals": "Week 2",
     "08-binary-search": "Week 2",
     "09-heap": "Week 2",
-    "10-trees": "Week 2",
+    "10-trees": "Week 3",
     "11-graphs": "Week 3",
-    "12-design": "Week 3",
-    "13-strings": "Week 3",
-    "14-dynamic-prog": "Week 3",
+    "12-design": "Week 2 / 4",
+    "13-strings": "Week 4",
+    "14-dynamic-prog": "Week 4",
+    "15-backtracking": "Week 3",
+    "16-sql": "Week 4",
+    "17-timed-mock": "Week 4",
 }
 
 

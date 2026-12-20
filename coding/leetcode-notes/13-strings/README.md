@@ -1,4 +1,4 @@
-# 13 · Strings & Parsing
+# 13 · Strings & Regex
 
 **When to use:** strict format validation, delimiter splitting, state-machine parsing, or exact regex matching without a complex data structure
 

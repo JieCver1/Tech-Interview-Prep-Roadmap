@@ -1,4 +1,4 @@
-# 04 · Prefix Sum (Prefix & Suffix)
+# 04 · Prefix Sum
 
 **When to use:** subarray range queries, subarray sums equal to `k`, or left-and-right aggregate products/sums excluding index `i` without division
 

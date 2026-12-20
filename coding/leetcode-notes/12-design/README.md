@@ -1,4 +1,4 @@
-### 12 · Design
+# 12 · Matrix & Design
 **When to use:**  in-place matrix/grid transformations, spatial coordinate remapping, or stateful data-structure design requiring O(1) or amortized operations
 **Picture:**  Re-indexing a grid or maintaining a custom structure where each operation preserves a clean structural invariant.
 **Template:**

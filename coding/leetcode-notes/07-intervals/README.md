@@ -1,4 +1,4 @@
-# 07 · Intervals
+# 07 · Intervals & Greedy
 
 **When to use:** Overlapping ranges, scheduling/meeting conflicts, merging intervals, or inserting/sweeping `[start, end]` pairs in sorted order.
 

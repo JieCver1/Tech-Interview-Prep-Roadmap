@@ -49,7 +49,9 @@ PATTERN_MAP = {
     "13-strings": "Strings & Regex",
     "14-dynamic-prog": "Dynamic Programming",
     "14-dynamic-programming": "Dynamic Programming",
-    "15-sql": "SQL",
+    "15-backtracking": "Backtracking",
+    "16-sql": "SQL",
+    "17-timed-mock": "Timed mock",
 }
 
 WEEK_MAP = {
@@ -62,13 +64,15 @@ WEEK_MAP = {
     "07-intervals": "Week 2",
     "08-binary-search": "Week 2",
     "09-heap": "Week 2",
-    "10-trees": "Week 2",
+    "10-trees": "Week 3",
     "11-graphs": "Week 3",
-    "12-design": "Week 3",
-    "13-strings": "Week 3",
-    "14-dynamic-prog": "Week 3",
-    "14-dynamic-programming": "Week 3",
-    "15-sql": "Week 3",
+    "12-design": "Week 4",
+    "13-strings": "Week 4",
+    "14-dynamic-prog": "Week 4",
+    "14-dynamic-programming": "Week 4",
+    "15-backtracking": "Week 3",
+    "16-sql": "Week 4",
+    "17-timed-mock": "Week 4",
 }
 
 STATUS_MAP = {

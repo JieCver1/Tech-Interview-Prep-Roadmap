@@ -2,7 +2,7 @@
 
 Python coding practice and technical interview knowledge for **ML engineer, AI engineer, and software engineer** roles.
 
-- 🧩 **[Coding](coding/leetcode-notes/README.md)**: LeetCode problems grouped into **14 patterns**. Each pattern folder has a `README.md` (when to use, mental picture, template, common mistakes) and a single Jupyter notebook (`<pattern>.ipynb`) with structured study notes, synced Notion status (`Done` / `Retry` / `To do`), optimal + original implementations, and self-running assertions.
+- 🧩 **[Coding](coding/leetcode-notes/README.md)**: LeetCode problems grouped into **17 patterns** (matching your Notion tracker 1-to-1). Each pattern folder has a `README.md` (when to use, mental picture, template, common mistakes) and a single Jupyter notebook (`<pattern>.ipynb`) with structured study notes, synced Notion status (`Done` / `Retry` / `To do`), optimal + original implementations, and self-running assertions.
 - 🧠 **[Knowledge](knowledge/README.md)**: What to know per role, as a checklist with free resources, plus study pages with likely interview questions.
 - 📘 **[Guides](guides/)**: [Python cheat sheet](guides/python-cheatsheet.md) · [Common mistakes](guides/common-mistakes.md) · [Notion sync setup](guides/notion-sync-setup.md)
 
@@ -16,7 +16,7 @@ Python coding practice and technical interview knowledge for **ML engineer, AI e
 │   ├── common.py                     ListNode, TreeNode, Node + helpers
 │   └── leetcode-notes/
 │       ├── README.md                 auto-generated index, status summary & progress tracker
-│       ├── 01-hash-map/              (7 problems)
+│       ├── 01-hash-map/              (8 problems)
 │       │   ├── README.md             pattern: when to use, template, mistakes, deep-dives
 │       │   └── 01-hash-map.ipynb     all pattern problems: notes + solutions + tests
 │       ├── 02-two-pointers/          (1 problem)
@@ -24,14 +24,17 @@ Python coding practice and technical interview knowledge for **ML engineer, AI e
 │       ├── 04-prefix-sum/            (1 problem)
 │       ├── 05-stack/                 (2 problems)
 │       ├── 06-linked-list/           (starter notebook)
-│       ├── 07-intervals/             (1 problem)
+│       ├── 07-intervals/             (1 problem — Intervals & Greedy)
 │       ├── 08-binary-search/         (starter notebook)
 │       ├── 09-heap/                  (starter notebook)
 │       ├── 10-trees/                 (starter notebook)
 │       ├── 11-graphs/                (starter notebook)
-│       ├── 12-design/                (1 problem)
-│       ├── 13-strings/               (1 problem — parsing, regex & format validation)
-│       └── 14-dynamic-prog/          (1 problem)
+│       ├── 12-design/                (1 problem — Matrix & Design)
+│       ├── 13-strings/               (2 problems — Strings & Regex)
+│       ├── 14-dynamic-prog/          (1 problem — Dynamic Programming)
+│       ├── 15-backtracking/          (starter notebook — Backtracking)
+│       ├── 16-sql/                   (starter notebook — SQL with sqlite3 helper)
+│       └── 17-timed-mock/            (starter notebook — Timed mock)
 ├── knowledge/
 │   ├── README.md                     checklist by role + free resources
 │   ├── 00-shared-base.md             Python, SQL, Git, complexity
@@ -57,7 +60,7 @@ Python coding practice and technical interview knowledge for **ML engineer, AI e
 
 ## How to use
 
-1. **Coding:** Work through the [patterns](coding/leetcode-notes/README.md) in order (`01` → `14`). Open the pattern's `.ipynb` notebook in VS Code or Jupyter, attempt each problem solo first (15 min Easy / 25 min Medium / 40 min Hard), then compare against the **Optimal** and **Original** implementations and log any traps in [`guides/common-mistakes.md`](guides/common-mistakes.md).
+1. **Coding:** Work through the [patterns](coding/leetcode-notes/README.md) in order (`01` → `17`). Open the pattern's `.ipynb` notebook in VS Code or Jupyter, attempt each problem solo first (15 min Easy / 25 min Medium / 40 min Hard), then compare against the **Optimal** and **Original** implementations and log any traps in [`guides/common-mistakes.md`](guides/common-mistakes.md).
 2. **Track status:** Mark each problem cell `- **Status:** Done`, `Retry` (or `Redo`), or `To do`. Running `build_index.py` updates the status badges in [`coding/leetcode-notes/README.md`](coding/leetcode-notes/README.md), and pushing to `main` syncs the status to Notion automatically.
 3. **Knowledge:** Pick your target role in the [knowledge checklist](knowledge/README.md) and write concise, first-person answers on its study page.
 4. **Cheat sheet:** Keep [`guides/python-cheatsheet.md`](guides/python-cheatsheet.md) open while practising and append new idioms to **"My additions"**.
@@ -123,7 +126,7 @@ Open the matching pattern notebook (e.g., `coding/leetcode-notes/02-two-pointers
 
 ## Run the tests
 
-Zero external dependencies — runs every code cell across all 14 pattern notebooks:
+Zero external dependencies — runs every code cell across all 17 pattern notebooks:
 
 ```bash
 python scripts/test_notebooks.py
