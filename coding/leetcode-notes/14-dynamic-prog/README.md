@@ -20,6 +20,7 @@ for target in range(1, amount + 1):
 [All patterns](../README.md) · [Open notebook](14-dynamic-prog.ipynb)
 
 **Problems:**
+- [x] [LC 118 · Pascal's Triangle](14-dynamic-prog.ipynb)
 - [x] [LC 322 · Coin Change](14-dynamic-prog.ipynb)
 
 **Common mistakes:**

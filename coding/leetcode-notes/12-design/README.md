@@ -14,6 +14,8 @@ for row in matrix:
 [All patterns](../README.md) · [Open notebook](12-design.ipynb)
 **Problems:**
 *  [x] [LC 48 · Rotate Image](12-design.ipynb) —  *transpose (`j > i`) then reverse each row for O(1)-space 90° clockwise rotation*
+*  [x] [LC 66 · Plus One](12-design.ipynb) —  *right-to-left carry scan; return `[1] + digits` only if all 9s*
+*  [x] [LC 1672 · Richest Customer Wealth](12-design.ipynb) —  *row-wise `sum()` + `max()` (`max(sum(c) for c in accounts)`)*
 *  [ ] LC 54 · Spiral Matrix  *(practice, no solution yet)*
 *  [ ] LC 73 · Set Matrix Zeroes  *(practice, no solution yet)*
 *  [ ] LC 146 · LRU Cache  *(practice, no solution yet)*
