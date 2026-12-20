@@ -20,6 +20,7 @@ if pattern.fullmatch(s):
 **Problems:**
 - [x] [LC 412 · Fizz Buzz](13-strings.ipynb)
 - [x] [LC 468 · Validate IP Address](13-strings.ipynb)
+- [x] [LC 1342 · Number of Steps to Reduce a Number to Zero](13-strings.ipynb)
 - [ ] LC 8 · String to Integer (atoi) *(practice, no solution yet)*
 - [ ] LC 65 · Valid Number *(practice, no solution yet)*
 
